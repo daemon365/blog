@@ -390,7 +390,7 @@ ok      test/split        0.005s
 ```
 
 上面的命令会将覆盖率相关的信息输出到当前文件夹下面的c.out文件中，然后我们执行go tool cover -html=c.out，使用cover工具来处理生成的记录信息，该命令会打开本地的浏览器窗口生成一个HTML报告。
-![](/images/8ad6e6e1-9397-41e3-a5c2-9192040ed726.png)
+![](/images/go-test-split-coverage-report.png)
 上图中每个用绿色标记的语句块表示被覆盖了，而红色的表示没有被覆盖。
 
 ## 基准测试

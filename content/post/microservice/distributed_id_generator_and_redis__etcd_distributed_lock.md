@@ -19,7 +19,7 @@ categories:
 
 *Twitter的snowflake算法是这种场景下的一个典型解法。先来看看snowflake是怎么一回事*：
 
-![](/images/d0798666-9a18-403b-bdea-cdabfe94975e.png)
+![](/images/twitter-snowflake-id-bit-layout.png)
 
 *snowflake中的比特位分布*
 
@@ -62,7 +62,7 @@ mysql> select last_insert_id();
 
 `github.com/bwmarrin/snowflake` 是一个相当轻量化的snowflake的Go实现。其文档对各位使用的定义见*图 6-2*所示。
 
-![](/images/ae01d265-414e-4c7a-ab33-bb94ac47b6fb.png)
+![](/images/go-snowflake-id-bit-layout.png)
 
 *图 6-2 snowflake库*
 
@@ -120,7 +120,7 @@ func main() {
 
 sonyflake是Sony公司的一个开源项目，基本思路和snowflake差不多，不过位分配上稍有不同，见*图 6-3*：
 
-![](/images/aaed5ffb-d920-4e59-955f-8e52540d5351.png)
+![](/images/sonyflake-id-bit-layout.png)
 
 *图 6-3 sonyflake*
 

@@ -23,7 +23,7 @@ seriesOrder: 2
 
 调用架构图如下：
 
-![](/images/481a4d67-401a-4e8e-af61-3534d23a7d69.png)
+![](/images/kubelet-cri-dockershim.png)
 
 目前 dockershim 组件已经删除，不能使用了，所以 k8s 1.24 版本之后，kubelet 只能和实现了 cri 接口的容器运行时交互，比如 containerd，cri-o 等。
 
@@ -37,7 +37,7 @@ seriesOrder: 2
 
 调用架构图如下：
 
-![](/images/d7b1939a-5608-43da-a883-42ad662e94c7.png)
+![](/images/containerd-architecture.png)
 
 在上图中可以看到 containerd 不是直接调用 runc 的，而是通过 containerd-shim 来调用 runc 的，这个是为什么？
 

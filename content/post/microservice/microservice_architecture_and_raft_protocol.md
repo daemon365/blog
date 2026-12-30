@@ -12,11 +12,11 @@ categories:
 
 ## 微服务架构全景图
 
-![](/images/7cea65ba-1cb6-4a94-b327-65110aaaeb4b.png)
+![](/images/microservice-cloud-platform-layers.png)
 
-![](/images/936e7894-ae71-41b9-b2d4-032af51c0540.png)
+![](/images/microservice-ecommerce-api-gateway.png)
 
-![](/images/076f5cc6-d5ac-496e-a4cd-ae74e3756d61.png)
+![](/images/microservice-architecture-patterns.png)
 
 ## 服务注册和发现
 
@@ -29,7 +29,7 @@ categories:
     *   架构简单
     *   有单点故障
 
-![](/images/6ce70812-c612-49e4-b60a-50c267b228e1.png)
+![](/images/service-discovery-client-vs-server.png)
 
 ## 注册中心
 
@@ -69,17 +69,17 @@ raft协议演示：http://www.kailing.pub/raft/index.html
 
     *   在raft协议中，将时间分成一个个term（任期）
 
-![](/images/51679473-1748-4646-8ec4-7cefac2eb2fc.png)
+![](/images/raft-terms-and-leader-elections.png)
 
 ### 复制状态机
 
 在一个分布式系统数据库中,如果每个节点的状态一致,每个节点都执行相同的命令序列,那么最终他们会得到一个一致的状态。也就是和说,为了保证整个分布式系统的一致性,我们需要保证每个节点执行相同的命令序列,也就是说每个节点的日志要保持一样。所以说,保证日志复制一致就是Raf等一致性算法的工作了
 
-![](/images/0b0a6a3e-53ac-4eef-97c6-d0b5ad7a295d.png)
+![](/images/raft-replicated-state-machine.png)
 
 这里就涉及 Replicated State Machine(复制状态机),如上图所示。在一个节点上,一致性模块( Consensus Module,也就是分布式共识算法)接收到了来自客户端的命令。然后把接收到的命令写入到日志中,该节点和其他节点通过一致性模块进行通信确保每个日志最终包含相同的命令序列。一旦这些日志的命令被正确复制,每个节点的状态机( State Machine)都会按照相同的序列去执行他们,从而最终得到一致的状态。然后将达成共识的结果返回给客户端,如下图所示。
 
-![](/images/2c70801f-2b50-4c67-9916-9ee72ed66f4f.png)
+![](/images/raft-cluster-log-replication.png)
 
 ### 心跳（heartbeats）和超时机制（timeout）
 

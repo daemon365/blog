@@ -243,7 +243,7 @@ type Context interface {
 
    `func (r *Request) WithContext(ctx context.Context) *Request`
 
-![](/images/84cdba12-ce31-4bee-a624-8a579f3b6d57.png)
+![](/images/go-context-http-to-rpc.png)
 
 ### 不要在stuct类型中存储上下文
 
@@ -271,7 +271,7 @@ type message struct {
 
 比如我们新建了一个基于 context.Background() 的 ctx1，携带了一个 map 的数据，map 中包含了 “k1”: “v1” 的一个键值对，ctx1 被两个 goroutine 同时使用作为函数签名传入，如果我们修改了 这个map，会导致另外进行读 context.Value 的 goroutine 和修改 map 的 goroutine，在 map 对象上产生 data race。因此我们要使用 copy-on-write 的思路，解决跨多个 goroutine 使用数据、修改数据的场景。
 
-![](/images/ba882718-fb1a-49f6-ac33-08f2bd536252.png)
+![](/images/go-context-withvalue-map-race.png)
 
 context.WithValue 内部基于 valueCtx 实现:
 
@@ -293,7 +293,7 @@ func (c *valueCtx) Value(key interface{}( interface{} {
 }
 ```
 
-![](/images/4428bf8f-7a2d-4648-bac1-6b57ae3b11c8.png)
+![](/images/go-context-value-lookup-chain.png)
 
 ## 调试或跟踪数据在上下文中传递是安全的
 
@@ -328,17 +328,17 @@ type valueCtx struct {
 
 比如我们新建了一个基于 context.Background() 的 ctx1，携带了一个 map 的数据，map 中包含了 “k1”: “v1” 的一个键值对，ctx1 被两个 goroutine 同时使用作为函数签名传入，如果我们修改了 这个map，会导致另外进行读 context.Value 的 goroutine 和修改 map 的 goroutine，在 map 对象上产生 data race。因此我们要使用 copy-on-write 的思路，解决跨多个 goroutine 使用数据、修改数据的场景。
 
-![](/images/65975244-2584-457b-a766-9bcee97ed59d.png)
+![](/images/go-context-shared-map-race.png)
 
 COW: 从 ctx1 中获取 map1(可以理解为 v1 版本的 map 数据)。构建一个新的 map 对象 map2，复制所有 map1 数据，同时追加新的数据 “k2”: “v2” 键值对，使用 context.WithValue 创建新的 ctx2，ctx2 会传递到其他的 goroutine 中。这样各自读取的副本都是自己的数据，写行为追加的数据，在 ctx2 中也能完整读取到，同时也不会污染 ctx1 中的数据。
 
-![](/images/f173fee2-4037-43aa-91a7-fa0a70cd1210.png)
+![](/images/go-context-map-copy-on-write.png)
 
 **当上下文被取消时，从它派生的所有上下文也被取消**
 
 当一个 context 被取消时，从它派生的所有 context 也将被取消。WithCancel(ctx) 参数 ctx 认为是 parent ctx，在内部会进行一个传播关系链的关联。Done() 返回 一个 chan，当我们取消某个parent context, 实际上上会递归层层 cancel 掉自己的 child context 的 done chan 从而让整个调用链中所有监听 cancel 的 goroutine退出。
 
-![](/images/23ab1c43-739f-42cf-bc72-5605ee9318a1.png)
+![](/images/go-context-cancellation-propagation.png)
 
 ```go
 package main
@@ -379,7 +379,7 @@ func main() {
 
 如果要实现一个超时控制，通过上面的context 的parent/child 机制，其实我们只需要启动一个定时器，然后在超时的时候，直接将当前的 context 给 cancel 掉，就可以实现监听在当前和下层的额context.Done() 的 goroutine 的退出。
 
-![](/images/9321cf21-0197-4903-ad91-f4cb823d3966.png)
+![](/images/go-context-timeout-cancellation.png)
 
 ```go
 package main

@@ -27,15 +27,15 @@ categories:
 
 操作非常简单，但是有一点需要额外注意：mark and sweep算法在执行的时候，需要程序暂停！即 `STW(stop the world)`。也就是说，这段时间程序会卡在哪儿。
 
-![](/images/e7452cc0-956d-44ea-8ef6-22bad882f1d8.png)
+![](/images/go-gc-object-reachability.png)
 
 **第二步**, 开始标记，程序找出它所有可达的对象，并做上标记。如下图所示：
 
-![](/images/a2d30455-7d6a-4039-8091-c369e405ce2b.png)
+![](/images/go-gc-mark-reachable-objects.png)
 
 **第三步**,  标记完了之后，然后开始清除未标记的对象. 结果如下.
 
-![](/images/532f5acd-aac6-4a12-858c-4f79c7eeba24.png)
+![](/images/go-gc-sweep-unreachable-objects.png)
 
 **第四步**, 停止暂停，让程序继续跑。然后循环重复这个过程，直到process程序生命周期结束。
 
@@ -47,11 +47,11 @@ categories:
 
 所以Go V1.3版本之前就是以上来实施的,  流程是
 
-![](/images/c24c6980-7fb9-4c34-8576-064bef2b2ba1.png)
+![](/images/go-gc-stw-mark-and-sweep.png)
 
 Go V1.3 做了简单的优化,将STW提前, 减少STW暂停的时间范围.如下所示
 
-![](/images/3cfb6c99-91b8-4693-9446-203000b2e3de.png)
+![](/images/go-gc-sweep-after-stw.png)
 
 **这里面最重要的问题就是：mark-and-sweep 算法会暂停整个程序** 。
 
@@ -63,31 +63,31 @@ Go是如何面对并这个问题的呢？接下来G V1.5版本 就用**三色并
 
 **第一步** , 就是只要是新创建的对象,默认的颜色都是标记为“白色”.
 
-![](/images/f97b6289-f495-4afd-a3b7-f89c6f106d82.png)
+![](/images/go-gc-tricolor-initial-white-set.png)
 
 这里面需要注意的是, 所谓“程序”, 则是一些对象的跟节点集合.
 
-![](/images/16192886-775b-461a-b9d0-d74a2f3f76d0.png)
+![](/images/go-gc-tricolor-root-set.png)
 
 所以上图,可以转换如下的方式来表示.
 
 **第二步**, 每次GC回收开始, 然后从根节点开始遍历所有对象，把遍历到的对象从白色集合放入“灰色”集合。
 
-![](/images/89041a5e-2ff0-484f-acb5-486aa84cc0f1.png)
+![](/images/go-gc-tricolor-root-scan.png)
 
 **第三步**, 遍历灰色集合，将灰色对象引用的对象从白色集合放入灰色集合，之后将此灰色对象放入黑色集合
 
-![](/images/3451b546-570c-4995-9eab-2eb50f5b25cf.png)
+![](/images/go-gc-tricolor-scan-gray-objects.png)
 
 **第四步**, 重复**第三步**, 直到灰色中无任何对象.
 
-![](/images/8cdbacc0-3b34-46c8-9f49-89f9bda89902.png)
+![](/images/go-gc-tricolor-last-gray-object.png)
 
-![](/images/fcee2e45-8d1f-4421-a38a-6310ea5f7620.png)
+![](/images/go-gc-tricolor-gray-set-empty.png)
 
 **第五步**: 回收所有的白色标记表的对象. 也就是回收垃圾.
 
-![](/images/1a47f5e7-acc4-4dbe-810e-379695bdc531.png)
+![](/images/go-gc-tricolor-sweep-white-objects.png)
 
 以上便是`三色并发标记法`, 不难看出,我们上面已经清楚的体现`三色`的特性, 那么又是如何实现并行的呢?
 
@@ -101,15 +101,15 @@ Go是如何面对并这个问题的呢？接下来G V1.5版本 就用**三色并
 
 ------
 
-![](/images/21516ce2-d194-4394-9b62-9c36563d4b2b.png)
+![](/images/go-gc-no-stw-gray-to-white-pointer.png)
 
-![](/images/d6592a51-f284-4fbc-905c-50dc59d92103.png)
+![](/images/go-gc-no-stw-add-black-to-white-pointer.png)
 
-![](/images/b107beef-233d-4968-8b55-ab2dd42cad4f.png)
+![](/images/go-gc-no-stw-remove-gray-to-white-pointer.png)
 
-![](/images/a10a9998-e626-4b6c-8aa9-4030238f28b1.png)
+![](/images/go-gc-no-stw-missed-live-object.png)
 
-![](/images/787819ca-f386-4c30-bc51-819ad368dfdb.png)
+![](/images/go-gc-no-stw-live-object-reclaimed.png)
 
 可以看出，有两个问题, 在三色标记法中,是不希望被发生的
 
@@ -134,13 +134,13 @@ Go是如何面对并这个问题的呢？接下来G V1.5版本 就用**三色并
 
 不存在黑色对象引用到白色对象的指针。
 
-![](/images/c7612fff-702e-4ffe-8055-dcc7d93b0fea.png)
+![](/images/go-gc-strong-tricolor-invariant.png)
 
 - 弱三色不变式
 
 所有被黑色对象引用的白色对象都处于灰色保护状态.
 
-![](/images/466357c5-9a01-40f8-9596-e1b767033d20.png)
+![](/images/go-gc-weak-tricolor-invariant.png)
 
 为了遵循上述的两个方式,Golang团队初步得到了如下具体的两种屏障方式“插入屏障”, “删除屏障”.
 
@@ -174,21 +174,21 @@ A.添加下游对象(C, B)     //A 将下游对象C 更换为B，  B被标记为
 
 ------
 
-![](/images/82e4e137-4b21-4a48-a2c2-0ca38eec9d7d.png)
+![](/images/go-gc-insertion-barrier-initial-white-set.png)
 
-![](/images/63488ff2-4d52-4a77-b55b-2052b9c66b30.png)
-
-------
-
-![](/images/f1392990-751d-4b0f-9eeb-69697d821aad.png)
+![](/images/go-gc-insertion-barrier-root-scan.png)
 
 ------
 
-![](/images/2e4c728d-3d54-403c-b8e2-e2e19bb97ae2.png)
+![](/images/go-gc-insertion-barrier-scan-gray-objects.png)
 
-![](/images/7b3ec6ef-1694-4ba4-b120-6066451f6e44.png)
+------
 
-![](/images/a5bf6b22-b34b-4c7e-81c3-7e422d560825.png)
+![](/images/go-gc-insertion-barrier-stack-and-heap-writes.png)
+
+![](/images/go-gc-insertion-barrier-shade-heap-target.png)
+
+![](/images/go-gc-insertion-barrier-gray-set-empty.png)
 
 ------
 
@@ -196,13 +196,13 @@ A.添加下游对象(C, B)     //A 将下游对象C 更换为B，  B被标记为
 
 ------
 
-![](/images/0805cff3-e89e-4eed-a40c-31d8af5d8ad4.png)
+![](/images/go-gc-insertion-barrier-stw-stack-rescan.png)
 
 ------
 
-![](/images/c5f528e4-d7ae-4249-9370-78e514144b0a.png)
+![](/images/go-gc-insertion-barrier-stack-rescan-complete.png)
 
-![](/images/b19b22ef-8484-4708-979a-2d1cbdefc23b.png)
+![](/images/go-gc-insertion-barrier-end-stw.png)
 
 ------
 
@@ -210,7 +210,7 @@ A.添加下游对象(C, B)     //A 将下游对象C 更换为B，  B被标记为
 
 ------
 
-![](/images/446787fa-1ad8-451b-a8f3-e87ca8f46b82.png)
+![](/images/go-gc-insertion-barrier-sweep-white-objects.png)
 
 ------
 
@@ -246,23 +246,23 @@ A.添加下游对象(B, C)       //A对象，更换下游B变成C。   B被A删�
 
 ------
 
-![](/images/37cec983-9229-45e1-b5b1-cc17cefaebd3.png)
+![](/images/go-gc-deletion-barrier-initial-white-set.png)
 
 ------
 
-![](/images/f3affdd8-36d5-4c28-9efb-932e8eafe855.png)
+![](/images/go-gc-deletion-barrier-root-scan.png)
 
 ------
 
-![](/images/231684ca-812d-4ce5-af4f-772503d1be63.png)
+![](/images/go-gc-deletion-barrier-remove-gray-to-white-pointer.png)
 
-![](/images/ed0497f6-15b1-4375-bf60-2df7a1af08b8.png)
+![](/images/go-gc-deletion-barrier-shade-old-target.png)
 
-![](/images/b51da9dd-7b88-403e-a4e7-1e1c3614e897.png)
+![](/images/go-gc-deletion-barrier-scan-gray-objects.png)
 
-![](/images/430453b0-b9f1-420a-bfb4-5c6e8cc6deda.png)
+![](/images/go-gc-deletion-barrier-gray-set-empty.png)
 
-![](/images/e1546bc1-a282-4746-94c6-fc468329e7d3.png)
+![](/images/go-gc-deletion-barrier-sweep-white-objects.png)
 
 ------
 
@@ -316,9 +316,9 @@ Go V1.8版本引入了混合写屏障机制（hybrid write barrier），避免�
 
 #### GC开始：扫描栈区，将可达对象全部标记为黑
 
-![](/images/cd30cf15-058a-4a64-a2f8-775c87dfea89.png)
+![](/images/go-gc-hybrid-barrier-initial-white-set.png)
 
-![](/images/a9c3a537-6c7b-4d07-8fc7-6f1c4c181cfb.png)
+![](/images/go-gc-hybrid-barrier-stack-scan.png)
 
 ------
 
@@ -332,11 +332,11 @@ Go V1.8版本引入了混合写屏障机制（hybrid write barrier），避免�
 堆对象4->对象7 = null；    //对象4 删除引用 对象7
 ```
 
-![](/images/ebaedc9a-8cd0-4598-8962-2f2e7fb3ac36.png)
+![](/images/go-gc-hybrid-barrier-add-stack-to-heap-pointer.png)
 
 ------
 
-![](/images/a3066126-ad87-44a0-b712-4e80b69ad25d.png)
+![](/images/go-gc-hybrid-barrier-remove-heap-to-heap-pointer.png)
 
 #### 场景二： 对象被一个栈对象删除引用，成为另一个栈对象的下游
 
@@ -350,11 +350,11 @@ new 栈对象9；
 
 ------
 
-![](/images/4899f7b2-d951-4d9c-9880-6fb79fa01fee.png)
+![](/images/go-gc-hybrid-barrier-new-black-stack-object.png)
 
-![](/images/a185fd86-0ca0-4294-9ebf-6c8a73f8af19.png)
+![](/images/go-gc-hybrid-barrier-add-stack-to-stack-pointer.png)
 
-![](/images/eb499138-8d6a-4c75-a4a9-1dad614879bf.png)
+![](/images/go-gc-hybrid-barrier-remove-stack-to-stack-pointer.png)
 
 ------
 
@@ -369,13 +369,13 @@ new 栈对象9；
 
 ------
 
-![](/images/cb9a84fe-73ec-43e7-9d37-f14683e4f6e4.png)
+![](/images/go-gc-hybrid-barrier-black-heap-object.png)
 
 ------
 
-![](/images/e010d5a5-4867-43df-8e82-1a4368f2c8e2.png)
+![](/images/go-gc-hybrid-barrier-add-heap-to-heap-pointer.png)
 
-![](/images/d11efffb-50de-4aed-b6a6-06eb20a4824e.png)
+![](/images/go-gc-hybrid-barrier-remove-gray-to-gray-pointer.png)
 
 ------
 
@@ -390,11 +390,11 @@ new 栈对象9；
 
 ------
 
-![](/images/29e311a4-4387-4387-be10-06bf33338c01.png)
+![](/images/go-gc-hybrid-barrier-remove-stack-pointer-to-black-object.png)
 
-![](/images/ba80f06b-42a9-463d-b88f-62ee6f83bc4d.png)
+![](/images/go-gc-hybrid-barrier-redirect-heap-pointer-to-stack.png)
 
-![](/images/497960cd-b419-430a-90e5-88f2e37bc848.png)
+![](/images/go-gc-hybrid-barrier-shade-old-heap-target.png)
 
 ------
 

@@ -15,7 +15,7 @@ categories:
 
 RPC 框架的目标就是让远程服务调用更加简单、透明，RPC 框架负责屏蔽底层的传输方式（TCP 或者 UDP）、序列化方式（XML/Json/ 二进制）和通信细节。服务调用者可以像调用本地接口一样调用远程的服务提供者，而不需要关心底层通信细节和调用过程。
 
-![](/images/32547781-dc18-4784-b1a3-f6ade97bc87f.png)
+![](/images/rpc-request-response-flow.png)
 
 业界主流的 RPC 框架整体上分为三类：
 
@@ -37,7 +37,7 @@ gRPC 基于 HTTP/2 标准设计，带来诸如双向流、流控、头部压缩�
 - IDL：基于文件定义服务，通过 proto3 工具生成指定语言的数据结构、服务端接口以及客户端 Stub。
 - 移动端：基于标准的 HTTP2 设计，支持双向流、消息头压缩、单 TCP 的多路复用、服务端推送等特性，这些特性使得 gRPC 在移动端设备上更加省电和节省网络流量。
 
-![](/images/f011b389-3272-4f7f-be74-4eb0f6bb7b94.png)
+![](/images/grpc-cross-language-clients.png)
 
 ## 安全
 
@@ -66,9 +66,9 @@ gRPC 有一个标准的健康检测协议，在 gRPC 的所有语言实现中基
 
 主动健康检查 health check，可以在服务提供者服务不稳定时，被消费者所感知，临时从负载均衡中摘除，减少错误请求。当服务提供者重新稳定后，health check 成功，重新加入到消费者的负载均衡，恢复请求。health check，同样也被用于外挂方式的容器健康检测，或者流量检测(k8s liveness & readiness)。
 
-![](/images/b0e2261e-65fd-4a25-92bd-faf3e2465848.png)
+![](/images/grpc-service-discovery-health-check.png)
 
-![](/images/2d6258dc-37b5-409b-a46f-b727115925af.png)
+![](/images/kubernetes-graceful-service-shutdown.png)
 
 ## protubuf文件编写
 

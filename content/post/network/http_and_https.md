@@ -24,21 +24,21 @@ HTTP协议一般用于B/S架构（）。浏览器作为HTTP客户端通过URL向
 
 我们以访问百度为例：
 
-![](/images/6f6c5ed8-1262-4b44-83a0-c18902821752.png)访问百度流程
+![](/images/baidu-http-request-flow.png)访问百度流程
 
 ## http1.*和http2
 
-![](/images/b609c812-112f-4e02-8dc1-db7301b03b56.png)
+![](/images/http1-1-vs-http2-image-load-time.png)
 
 这个Akamai公司建立的一个官方的演示，使用HTTP/1.1和HTTP/2同时请求379张图片，观察请求的时间，明显看出HTTP/2性能占优势。
 
-![](/images/cb0773c4-64c5-4f4a-9bdf-d9af8265f048.png)
+![](/images/http1-1-vs-http2-multiplexing.png)
 
 多路复用：通过单一的HTTP/2连接请求发起多重的请求-响应消息，多个请求stream共享一个TCP连接，实现多流并行而不是依赖建立多个TCP连接。
 
 HTTP报文格式
 
-![](/images/abe7991d-7084-403b-91b6-85d9875e93ba.png)
+![](/images/http-request-response-format.png)
 
 ## HTTP特点
 
@@ -52,7 +52,7 @@ HTTP报文格式
 
 实际使用中，绝大说的网站现在都采用的是https协议，这也是未来互联网发展的趋势。下面是通过wireshark抓取的一个博客网站的登录请求过程。
 
-![](/images/0165bba8-ae95-4577-9d6f-ce1ac4aa1224.png)博客登录抓包
+![](/images/http-plaintext-login-capture.png)博客登录抓包
 
 可以看到访问的账号密码都是明文传输， 这样客户端发出的请求很容易被不法分子截取利用，因此，HTTP协议不适合传输一些敏感信息，比如：各种账号、密码等信息，使用http协议传输隐私信息非常不安全。
 
@@ -84,7 +84,7 @@ TLS（Transport Layer Security，传输层安全）：其前身是 SSL，它最�
 
 ## 浏览器在使用HTTPS传输数据的流程是什么？
 
-![](/images/18415c33-f5e7-4033-8343-1e927b670f7b.png)
+![](/images/https-key-exchange-flow.png)
 HTTPS数据传输流程
 
 1. 首先客户端通过URL访问服务器建立SSL连接。

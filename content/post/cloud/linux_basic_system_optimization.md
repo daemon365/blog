@@ -47,7 +47,7 @@ Linux的网络功能相当强悍，一时之间我们无法了解所有的网络
 
 1.  ifconfig 查看网卡的ip地址
 
-![](/images/f8a9aaf4-c0e7-4b0e-9ac3-30d4a6c03ef5.png)
+![](/images/linux-ifconfig-ip-netmask-broadcast.png)
 
 1.  接输入ifconfig会列出已经启动的网卡，也可以输入ifconfig eth0单独显示eth0的信息
 2.  选项解释是：
@@ -136,7 +136,7 @@ Linux权限主要依据三种身份来决定：
 
 使用一条命令查看权限ls -l /var/log/mysqld.log
 
-![](/images/44d5a029-5692-45c8-8c46-df07064b564a.png)
+![](/images/linux-ls-file-permissions-and-ownership.png)
 
 1.  权限，第一个字母为文件类型，后续9个字母，每3个一组，是三种身份的权限
 2.  文件链接数
@@ -174,7 +174,7 @@ x    可以cd进入这个目录，或者查看详细信息
 
 权限与数字转化
 
-![](/images/0bbf82e6-b6bc-4c00-85c4-7122c61495e1.png)
+![](/images/linux-rwx-octal-permissions.png)
 
 ## 软连接
 
@@ -193,7 +193,7 @@ x    可以cd进入这个目录，或者查看详细信息
 
 linux的文件打包工具最出名的是tar。
 
-![](/images/c62e4613-cf4c-40c6-b48e-3429a816f541.png)
+![](/images/linux-tar-gzip-commands.png)
 
 tar 命令：用来压缩和解压文件。tar本身不具有压缩功能。他是调用压缩功能实现的
 
@@ -432,7 +432,7 @@ nameserver 223.5.5.5
 
 Yum 软件仓库中的 RPM 软件包可以是由红帽官方发布的，也可以是第三方发布的，当 然也可以是自己编写的。
 
-![](/images/820ddcac-811c-419c-81c1-c2214419797e.png)
+![](/images/linux-yum-repository-and-clients.png)
 
 选项
 

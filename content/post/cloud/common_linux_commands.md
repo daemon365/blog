@@ -145,22 +145,22 @@ tar -jcvf /home/abc.tar.bz2 /home/abc    打包，并用bzip2压缩
 2. `touch local.repo`               创建配置文件
 3. `vim local.repo`                   编辑配置文件
 
-![](/images/125f240d-22d7-4a5d-bd5c-90011af5fcb6.png)
+![](/images/yum-local-repo-config.png)
 
 ###  网络yum配置
 
 - `cd /etc/yum.repos.d``
 - ``touch cenos.repo`
 
-![](/images/7c39be9b-b80e-4ccf-a279-f68bbe1f7d7a.png)
+![](/images/yum-create-centos-repo-file.png)
 
 - `vim cenos.repo`
 
-![](/images/5c6c19dc-b737-4ffe-aeb2-11a6d0d50ba3.png) 
+![](/images/yum-centos-mirror-config.png)
 
 **注意：baseurl路径，到repodate文件所在目录**
 
-![](/images/9d6cd54d-11f3-4cc1-b5b1-ce9752113070.png)
+![](/images/centos-mirror-repodata-directory.png)
 
 ###  设置本地cache保存路径
 
@@ -168,7 +168,7 @@ tar -jcvf /home/abc.tar.bz2 /home/abc    打包，并用bzip2压缩
   - `cachedir`       表示cache保存路径
   - `keepcache`      1-表示保存；0-表示不保
 
-![](/images/ba6b2762-da0d-4e56-9833-9d2c1c70ce61.png)
+![](/images/yum-cache-settings.png)
 
 ## vim使用
 
@@ -224,7 +224,7 @@ sudo chown root:root jdk-7u21-linux-i586.tar.gz
 2. W      写         数值表示为2
 3. X       可执行  数值表示为1
 
-![](/images/cf92ec89-4103-4131-866e-8e0d9e924c9c.png)
+![](/images/linux-file-permissions-listing.png)
 
 
 如图所示，`goblog.exe`文件的权限为`-rw-rw-rw-`

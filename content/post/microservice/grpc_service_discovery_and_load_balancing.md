@@ -45,25 +45,25 @@ seriesOrder: 1
 
    独立的 LB, 可以是硬件实现，如 F5，或者是 nginx 这种内置 Proxy-pass 或者 upstream 功能的网关，亦或是 LVS/HAPROXY，之前也使用 [DPDK](http://core.dpdk.org/doc/quick-start/) 开发过类似的专用网关。
 
-![](/images/600380fe-75ab-44af-9615-c41dd981f499.png)
+![](/images/grpc-proxy-load-balancing.png)
 
 #### 进程内 LB（Balancing-aware Client）
 
    进程内 LB（集成到客户端），此方案将 LB 的功能集成到服务消费方进程里，也被称为软负载或者客户端负载方案。服务提供方启动时，首先将服务地址注册到服务注册表，同时定期报心跳到服务注册表以表明服务的存活状态，相当于健康检查，服务消费方要访问某个服务时，它通过内置的 LB 组件向服务注册表查询，同时缓存并定期刷新目标服务地址列表，然后以某种负载均衡策略选择一个目标服务地址，最后向目标服务发起请求。LB 和服务发现能力被分散到每一个服务消费者的进程内部，同时服务消费方和服务提供方之间是直接调用，没有额外开销，性能比较好。
 
-![](/images/484f3293-3b5e-4606-ade5-7b69ac18f7fb.png)
+![](/images/grpc-client-side-load-balancing.png)
 
 #### 独立 LB 进程（External Load Balancing Service）
 
    该方案是针对上一种方案的不足而提出的一种折中方案，原理和第二种方案基本类似。不同之处是将 LB 和服务发现功能从进程内移出来，变成主机上的一个独立进程。主机上的一个或者多个服务要访问目标服务时，他们都通过同一主机上的独立 LB 进程做服务发现和负载均衡。该方案也是一种分布式方案没有单点问题，一个 LB 进程挂了只影响该主机上的服务调用方，服务调用方和 LB 之间是进程内调用性能好，同时该方案还简化了服务调用方，不需要为不同语言开发客户库，LB 的升级不需要服务调用方改代码。 公司的 L5 是这种方式，每台机器上都安装了 L5 的 agent，供其他服务调用。该方案主要问题：部署较复杂，环节多，出错调试排查问题不方便。
 
-![](/images/be553bb2-7a9a-4539-93db-02cd4a2d1ee2.png)
+![](/images/grpc-host-local-load-balancer.png)
 
 ### gRPC 内置的方案
 
   gRPC 的内置方案如下图所示：
 
-![](/images/4bc0b344-b882-415c-9972-75ad14e35d51.png)
+![](/images/grpc-name-resolver-grpclb-policy.png)
 
 gRPC 在官网文档中提供了实现 LB 的思路，并在不同语言的 gRPC 代码 API 中已提供了命名解析和负载均衡接口供扩展。默认提供了 DNS-resolver 的实现，接口相当规范，实现起来也不复杂，只需要实现服务注册（Registry）和服务监听 + 解析（Watcher+Resolver）的逻辑就行了，这里简单介绍其基本实现过程：
 
@@ -76,7 +76,7 @@ gRPC 在官网文档中提供了实现 LB 的思路，并在不同语言的 gRPC
 
 gRPC 提供了负载均衡实现的用户侧接口，我们可以非常方便的定制化业务的负载均衡策略，为了理解 gRPC 的负载均衡的实现机制，后续博客中我会分析下 `gRPC` 实现负载均衡的代码。
 
-![](/images/c0b8b2f7-eee6-4a7b-8785-331d276a19fd.png)
+![](/images/grpc-resolver-balancer-subconnections.png)
 
 1. Resolver
    - 解析器，用于从注册中心实时获取当前服务端的列表，同步发送给 Balancer

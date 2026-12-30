@@ -42,7 +42,7 @@ kratos proto server api/helloworld/helloworld.proto -t internal/service
 
 执行命令后,会在当前目录下生成一个 service 工程,工程骨架如下,具体的工程骨架说明可以访问 [layout](https://go-kratos.dev/docs/intro/layout) 
 
-![](/images/f085a067-3d84-46ce-84ff-4bd9f33e5702.png)
+![](/images/kratos-project-layer-mapping.png)
 
 ## 运行项目
 
@@ -78,11 +78,11 @@ curl 'http://127.0.0.1:8000/helloworld/krtaos'
 
 ## 应用是如何跑起来的?
 
-![](/images/d25a4d6d-c7b1-4628-932e-8a67215fd7a8.png)
+![](/images/kratos-app-call-graph.png)
 
 通过上面的图例👆,我们可以直观观察到应用的调用链,简化来说如下图流程所示👇
 
-![](/images/cc53e249-fee8-4f8c-8479-ca2e7f22b07f.png)
+![](/images/kratos-app-lifecycle-flow.png)
 
 ### 1. 注入依赖并调用 newApp() 方法
 
@@ -256,6 +256,6 @@ func (a *App) Stop() error {
 ## 文章转自：
 - https://go-kratos.dev/blog/go-layout-operation-process/
 
-![](/images/5110e166-c292-4b6d-aee8-ac55369b5061.png)
+![](/images/advanced-go-wechat-qr-white.png)
 
-![](/images/3e44cb72-7234-4f8d-b02b-0ab484c79442.gif)
+![](/images/kratos-github-star-qr-code.gif)

@@ -51,7 +51,7 @@ func main() {
 }
 ```
 
-![](/images/a78c08f7-e35f-41f2-bc49-9388ef405408.png)
+![](/images/go-gin-hello-world-json.png)
 
 ## RESTful API
 

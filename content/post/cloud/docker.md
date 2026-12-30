@@ -48,7 +48,7 @@ docker将应用程序与程序的依赖，打包在一个文件里面。运行�
 2.  资源占用少
 3.  体积小
 
-![](/images/44398896-332c-4b26-967f-83a1c58ff5af.png)
+![](/images/docker-shared-kernel-architecture.png)
 
 ### docker容器的优势
 
@@ -57,7 +57,7 @@ docker将应用程序与程序的依赖，打包在一个文件里面。运行�
 *   持续交付和部署
 *   更轻松的迁移
 
-![](/images/5c741d95-b6a1-4a59-a39f-95e17d266379.png)
+![](/images/docker-containers-on-virtual-machines.png)
 
 ## docker的三大概念
 

@@ -16,7 +16,7 @@ categories:
 
 所谓的电脑就是一种计算机，而计算机其实是：『接受使用者输入指令与资料，经由中央处理器的数学与逻辑单元运算处理后，以产生或储存成有用的资讯』。因此，只要有输入设备(不管是键盘还是触控式萤幕)及输出设备(例如电脑萤幕或直接由印表机列印出来)，让你可以输入资料使该机器产生资讯的，那就是一部计算机了。
 
-![](/images/045ccf5f-2ca6-4fe8-a406-8f27f9b226e1.png)
+![](/images/desktop-computer-user.png)
 
 好了，根据这个定义你知道哪些东西是计算机了吗？其实包括一般商店用的简易型加减乘除计算机、打电话用的手机、开车用的卫星定位系统(GPS)、提款用的提款机(ATM)、你上课会使用的桌上型个人电脑、外出可能会带的笔记型电脑(包括notebook与netbook)，还有近几年(2015前后)非常热门的平板电脑与智慧型手机，甚至是未来可能会大流行的单版电脑(Xapple pi, banana pi, Raspberry pi, )与智慧型手表，甚至于更多的智慧型穿戴式电脑等等，这些都是计算机喔！
 
@@ -28,19 +28,19 @@ categories:
 - 主机部分：这个就是系统单元，被主机机壳保护住了，里面含有一堆板子、CPU 与主记忆体等；
 - 输出单元：例如萤幕、印表机等等
 
-![](/images/fcddc91e-109d-4283-8eb2-a792743f45d1.png)
+![](/images/desktop-computer-peripherals.png)
 
-![](/images/92ce5336-58f1-4b3f-8362-912c07080d4b.png)
+![](/images/desktop-computer-internal-components.png)
 
 我们主要透过输入设备如滑鼠与键盘来将一些资料输入到主机里面，然后再由主机的功能处理成为图表或文章等资讯后， 将结果传输到输出设备，如萤幕或印表机上面。那主机里面含有什么元件呢？如果你曾经拆开过电脑主机机壳(包括拆开你的智慧型手机也一样喔！)， 会发现其实主机里面最重要的就是一片主机板，上面安插了中央处理器(CPU) 以及主记忆体、硬碟(或记忆卡) 还有一些介面卡装置而已。当然大部分智慧型手机是将这些元件直接焊接在主机板上面而不是插卡啦！
 
 整部主机的重点在于中央处理器(Central Processing Unit, CPU)，CPU为一个具有特定功能的晶片，里头含有微指令集，如果你想要让主机进行什么特异的功能，就得要参考这颗CPU是否有相关内建的微指令集才可以。由于CPU的工作主要在于管理与运算，因此在CPU内又可分为两个主要的单元，分别是： 算数逻辑单元与控制单元。其中算数逻辑单元主要负责程式运算与逻辑判断，控制单元则主要在协调各周边元件与各单元间的工作。
 
-![](/images/0dfd43df-0810-428c-a59f-471877b54302.png)
+![](/images/computer-cpu-memory-io-flow.png)
 
 如果不是很了解电脑的运作流程的话，超哥拿个简单的想法来思考好了～假设电脑是一个人体，那么每个元件对应到那个地方呢？可以这样思考：
 
-![](/images/bb91d7e4-1c37-4383-9992-dc12bba88a6a.png)
+![](/images/computer-hardware-human-body-analogy.png)
 
 - - CPU=脑袋瓜子：每个人会作的事情都不一样(微指令集的差异)，但主要都是透过脑袋瓜子来进行判断与控制身体各部分的活动；
 
@@ -72,14 +72,14 @@ categories:
 
 既然是人体的心脏，保障电源供应，就需要质量好的电源，生产环境中单个核心服务器最好是双电源AB线路。
 
-![](/images/26d15fe0-8820-4878-88b3-d78975163389.png)
+![](/images/dell-server-redundant-power-supplies.png)
 一个接220V电路，一个可能接蓄电池UPS(不间断电源)
 
 ## CPU
 
 常见品牌：Intel、AMD，想当于人体的大脑
 
-![](/images/940ab0e8-cf8b-4e5a-be64-50b0b8e1d0f3.png)
+![](/images/amd-intel-cpus.png)
 
 ## 内存
 
@@ -126,7 +126,7 @@ categories:
 - 浪潮
 - 联想
 
-![](/images/8e75cc06-c929-40ca-8ba2-f598bdfde71d.png)![](/images/9a648c99-aa6a-476f-afbb-397866aefa0f.png)![](/images/00fb4856-3129-4385-b53e-e88af25cfdb0.png)![](/images/06e45973-a499-4290-9e12-c03d68c74839.png)![](/images/948c1fe4-c01c-496f-988b-9b16d88cdc77.png)
+![](/images/dell-logo.png)![](/images/lenovo-logo.png)![](/images/hp-logo.png)![](/images/inspur-logo.png)![](/images/ibm-logo.png)
 
 ```
 服务器：
@@ -138,17 +138,17 @@ categories:
 
 包括大型机、小型机和UNIX服务器，价格昂贵，体系封闭，但是稳定性极强，性能强、主要用在金融、电信等大型企业核心系统中。
 
-![](/images/3cf4972c-252b-489c-b310-9b00bf93868e.png)
+![](/images/ibm-enterprise-server.png)
 
 也就是通常所说的PC服务器，价格便宜、兼容性好，稳定性差，不够安全，常用在中小型企业。
 
-![](/images/bd4f64a3-4cfe-4a91-921b-c80738f9eb1a.png)
+![](/images/data-center-server-racks.png)
 
-![](/images/7471b426-b6ee-46a3-891c-ff4d25d6625d.png)
+![](/images/data-center-technician.png)
 
-![](/images/436e9388-1619-4b6a-9061-a13c107f8a00.png)
+![](/images/dell-poweredge-r720-front-panel-labels.png)
 
-![](/images/a9c512b0-907b-4daa-bc55-13c6da3a2408.png)
+![](/images/dell-poweredge-r720-front-view.png)
 
 ```
 机房托管服务器是按照服务器的厚度来收费的，每一个机柜规格有限，标准机柜可以放16台1u服务器，如果你的服务器太厚太大，机柜能放的服务器就少一些

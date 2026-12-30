@@ -332,7 +332,7 @@ OverlayFS 属于文件级的存储驱动，包含了最初的 Overlay 和更新�
 
 Overlay 只有两层：upper 层和 lower 层，Lower 层代表镜像层，upper 层代表容器可写层。
 
-![image.png](/images/33f6f11b-03ff-428c-b68d-07a80f83f3cf.png)
+![image.png](/images/overlayfs-layer-merging.png)
 
 #### test
 
@@ -360,7 +360,7 @@ file4 from upper
 
 ### docker image
 
-![image.png](/images/a5461710-720a-40a5-9707-e2dc086f5925.png)
+![image.png](/images/docker-shared-image-layers.png)
 
 每一条指令是一层, 下层可以共用
 

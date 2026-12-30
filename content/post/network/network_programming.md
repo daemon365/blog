@@ -18,19 +18,19 @@ categories:
 
 - 互联网协议按照功能不同分为osi七层或tcp/ip五层
 
-![](/images/e1eba343-af03-4c75-a1d5-97b18230cad2.png)
+![](/images/osi-tcp-ip-layer-comparison.png)
 
 ### 物理层
 
 物理层由来：上面提到，孤立的计算机之间要通信，就必须接入internet
 
-![](/images/118e6820-bb27-4651-b8a1-d86a26c32e27.png)
+![](/images/physical-layer-transmission-media.png)
 
 **物理层功能：主要是基于电器特性发送高低电压(电信号)，高电压对应数字1，低电压对应数字0**
 
 光纤： 双绞线：
 
-![](/images/0a344786-7492-4815-8043-c3a60013b4cc.png)![](/images/9e604851-7c87-4b33-8c3a-04d181111f69.png)
+![](/images/fiber-optic-connectors.png)![](/images/ethernet-rj45-cable.png)
 
 ### 数据链路层
 
@@ -59,7 +59,7 @@ ethernet规定
 
 每块网卡出厂时都被烧制上一个世界唯一的mac地址，长度为48位2进制，通常由12位16进制数表示（前六位是厂商编号，后六位是流水线号）
 
-![](/images/2af10484-1932-482f-93fb-863f857702fd.png)
+![](/images/windows-ethernet-mac-address.png)
 
 **广播：**
 
@@ -67,7 +67,7 @@ ethernet规定
 
 ethernet采用最原始的方式，广播的方式进行通信，即计算机通信***
 
-![](/images/ee7fe03b-2d47-4115-8c45-37b613b317f2.png)
+![](/images/ethernet-vlan-frame-broadcast.png)
 
 ### 网络层
 
@@ -77,7 +77,7 @@ ethernet采用最原始的方式，广播的方式进行通信，即计算机通
 
 这就不仅仅是效率低的问题了，这会是一种灾难
 
-![](/images/920d1763-9497-4e14-a384-e29d0acc91f6.png)
+![](/images/lan-broadcast-domains.png)
 
 上图结论：必须找出一种方法来区分哪些计算机属于同一广播域，哪些不是，如果是就采用广播的方式发送，如果不是，
 
@@ -187,13 +187,13 @@ tcp协议：
 
 tcp报文
 
-![](/images/757a5ec0-36e3-4fc2-95f8-bd2afc1a8f20.png)
+![](/images/tcp-header-layout.png)
 
 **tcp三次握手和四次挥手**
 
-![](/images/15eb11ae-7c93-445b-9809-4d4dd3840b09.png)
+![](/images/tcp-three-way-handshake.png)
 
-![](/images/73d687e1-618f-4a40-bce2-29277c4d9207.png)
+![](/images/tcp-four-way-termination.png)
 
 ### 应用层
 
@@ -203,7 +203,7 @@ tcp报文
 
 例：TCP协议可以为各种各样的程序传递数据，比如Email、WWW、FTP等等。那么，必须有不同协议规定电子邮件、网页、FTP数据的格式，这些应用程序协议就构成了”应用层”。
 
-![](/images/488cc59e-6f66-41a0-ace6-873d1e44b0fd.png)
+![](/images/tcp-ip-packet-encapsulation.png)
 
 ### 网络通信实现
 
@@ -253,7 +253,7 @@ tcp报文
 
 ### dns协议(基于udp协议)
 
-![](/images/a53369a0-b98e-45dd-a40d-cb9842a20c28.png)
+![](/images/dns-iterative-resolution.png)
 
 13台根dns：
 
@@ -303,11 +303,11 @@ IP数据包的标头长度为20字节，加上嵌入的TCP数据包，总长度�
 
 五层通讯流程：
 
-![](/images/d143b8c3-0b62-4cbf-9e89-9f8c644613fc.png)
+![](/images/tcp-ip-protocol-stack.png)
 
 但实际上从传输层开始以及以下，都是操作系统帮咱们完成的，下面的各种包头封装的过程，用咱们去一个一个做么？**NO！**
 
-![](/images/23a994b7-a894-48e9-953c-c2b83a08da6e.png)
+![](/images/tcp-ip-socket-abstraction.png)
 
 Socket又称为套接字，它是应用层与TCP/IP协议族通信的中间软件抽象层，它是一组接口。在设计模式中，Socket其实就是一个门面模式，它把复杂的TCP/IP协议族隐藏在Socket接口后面，对用户来说，一组简单的接口就是全部，让Socket去组织数据，以符合指定的协议。当我们使用不同的协议进行通信时就得使用不同的接口，还得处理不同协议的各种细节，这就增加了开发的难度，软件也不易于扩展(就像我们开发一套公司管理系统一样，报账、会议预定、请假等功能不需要单独写系统，而是一个系统上多个功能接口，不需要知道每个功能如何去实现的)。于是UNIX BSD就发明了socket这种东西，socket屏蔽了各个协议的通信细节，使得程序员无需关注协议本身，直接使用socket提供的接口来进行互联的不同主机间的进程的通信。这就好比操作系统给我们提供了使用底层硬件功能的系统调用，通过系统调用我们可以方便的使用磁盘（文件操作），使用内存，而无需自己去进行磁盘读写，内存管理。socket其实也是一样的东西，就是提供了tcp/ip协议的抽象，对外提供了一套接口，同过这个接口就可以统一、方便的使用tcp/ip协议的功能了。
 
@@ -341,7 +341,7 @@ UDP（User Datagram Protocol）不可靠的、无连接的服务，传输效率�
 
 个生活中的场景。你要打电话给一个朋友，先拨号，朋友听到电话铃声后提起电话，这时你和你的朋友就建立起了连接，就可以讲话了。等交流结束，挂断电话结束此次交谈。 生活中的场景就解释了这工作原理。
 
-![](/images/b92b90bc-d7eb-4302-a3ad-6447442453d2.png)
+![](/images/tcp-socket-client-server-flow.png)
 
 先从服务器端说起。服务器端先初始化Socket，然后与端口绑定(bind)，对端口进行监听(listen)，调用accept阻塞，等待客户端连接。在这时如果有个客户端初始化一个Socket，然后连接服务器(connect)，如果连接成功，这时客户端与服务器端的连接就建立了。客户端发送数据请求，服务器端接收请求并处理请求，然后把回应数据发送给客户端，客户端读取数据，最后关闭连接，一次交互结束 细说socket()模块函数用法
 
@@ -721,7 +721,7 @@ phone.close()
 
 ### 粘包
 
-![](/images/79ec95d0-52c8-4294-831d-710d95fdc6fc.png)
+![](/images/socket-send-receive-buffers.png)
 
 每个 socket 被创建后，都会分配两个缓冲区，输入缓冲区和输出缓冲区。
 
@@ -1068,7 +1068,7 @@ print(ret, type(ret), len(ret))  # 报错
 
 - udp是无链接的，先启动哪一端都不会报错
 
-![](/images/a34bf51d-12ff-42e7-92e2-eeca47d399a9.png)
+![](/images/python-struct-format-codes.png)
 
 UDP下的socket通讯流程
 

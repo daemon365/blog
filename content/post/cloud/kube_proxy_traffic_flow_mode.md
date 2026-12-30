@@ -36,7 +36,7 @@ iptables 是通过链（chains）和表（tables）来组织规则的。每个�
 
 链的流向为：
 
-![](/images/8e758512-8544-4997-9d2b-d7e9ae72b227.png)
+![](/images/iptables-packet-flow.png)
 
 所以，根据上图，我们能够想象出某些常用场景中，报文的流向：
 

@@ -165,13 +165,13 @@ func makechan(t *chantype, size int) *hchan {
 
 如果我们创建一个带buffer的channel，底层的数据模型如下图：
 
-![](/images/44becf0e-3cef-4a92-ad1b-74b0d3be075d.png)
+![](/images/go-hchan-buffer-initialization.png)
 
 ## 发送和接受数据
 
 向channel发送和从channel接收数据主要涉及hchan里的四个成员变量，借用Kavya ppt里的图示，来分析发送和接收的过程。
 
-![](/images/1c0e0400-0356-483d-9144-1ed65764ec37.png)
+![](/images/go-hchan-ring-buffer-fields.png)
 
 ### 向channel写入数据
 
@@ -181,8 +181,8 @@ ch <- 3
 
 底层hchan数据流程如图
 
-![](/images/dbd15c57-37a3-4d27-b110-d78695a1ed23.png)
-![](/images/aeb25cf7-f059-4086-a8e7-26efb72aa85e.png)
+![](/images/go-hchan-send-lock.png)
+![](/images/go-hchan-send-enqueue-unlock.png)
 
 发送操作概要
 
@@ -200,7 +200,7 @@ ch <- 3
 
 流程图
 
-![](/images/45ec829d-b33d-49df-8be8-a2adb1f6c2f2.png)
+![](/images/go-channel-send-flowchart.png)
 
 ### 从channel读取操作
 
@@ -217,8 +217,8 @@ func goRoutineA(a <-chan int) {
 
 底层hchan数据流程如图
 
-![](/images/35c33001-5ed0-43b5-88bb-78d533a3174d.png)
-![](/images/0386fc04-eeb6-4fb8-bcca-dec41f787ddd.png)
+![](/images/go-channel-buffer-before-receive.png)
+![](/images/go-channel-buffer-after-receive.png)
 
 这里我们要注意几个属性buf、sendx、recvx、lock的变化。
 
@@ -233,19 +233,19 @@ func goRoutineA(a <-chan int) {
 
 流程图
 
-![](/images/3f234e37-388e-4070-ae49-5e3b22f59382.png)
+![](/images/go-channel-receive-flowchart.png)
 
 ## recvq和sendq 结构
 
 recvq和sendq基本上是链表，看起来基本如下
 
-![](/images/d46ef751-eb47-4517-bdf7-a9e0b42a169e.png)
+![](/images/go-channel-recvq-sudog-list.png)
 
 ## Goroutine Pause/Resume
 
 goroutine是Golang实现的用户空间的轻量级的线程，有runtime调度器调度，与操作系统的thread有多对一的关系，相关的数据结构如下图:
 
-![](/images/982fea32-4940-4297-bf63-b608f4e04e44.png)
+![](/images/go-gmp-scheduler-overview.png)
 
 其中M是操作系统的线程，G是用户启动的goroutine，P是与调度相关的context，每个M都拥有一个P，P维护了一个能够运行的goutine队列，用于该线程执行。
 
@@ -269,17 +269,17 @@ type waitq struct {
 
 实际上，当G1变为waiting状态后，会创建一个代表自己的sudog的结构，然后放到sendq这个list中，sudog结构中保存了channel相关的变量的指针(如果该Goroutine是sender，那么保存的是待发送数据的变量的地址，如果是receiver则为接收数据的变量的地址，之所以是地址，前面我们提到在传输数据的时候使用的是copy的方式)
 
-![](/images/f8569a70-a969-44db-bd7f-e777dcaa597e.png)
+![](/images/go-channel-sendq-blocked-sender.png)
 
 当G2从ch中接收一个数据时，会通知调度器，设置G1的状态为runnable，然后将加入P的runqueue里，等待线程执行.
 
-![](/images/770ea2fb-2a34-4061-b34b-a1e600e62be8.png)
+![](/images/go-channel-wake-sender.png)
 
 ## wait empty channel
 
 前面我们是假设G1先运行，如果G2先运行会怎么样呢？如果G2先运行，那么G2会从一个empty的channel里取数据，这个时候G2就会阻塞，和前面介绍的G1阻塞一样，G2也会创建一个sudog结构体，保存接收数据的变量的地址，但是该sudog结构体是放到了recvq列表里，当G1向ch发送数据的时候，**runtime并没有对hchan结构体题的buf进行加锁，而是直接将G1里的发送到ch的数据copy到了G2 sudog里对应的elem指向的内存地址！**
 
-![](/images/daa8420b-64fe-4672-8de1-e68160550fe7.png)
+![](/images/go-channel-recvq-park-receiver.png)
 
 ## select
 

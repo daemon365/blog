@@ -75,7 +75,7 @@ etcd mvcc 中，维护了两个数据结构，分别是 treeindex 和 [boltDB](h
 
 b-tree: 
 
-![](/images/97246cb8-633b-4ee2-a1a1-2ef0b4a059a4.png)
+![](/images/btree-disk-block-layout.png)
 
 在 treeindex 中，数据的每个 key 是一个 keyIndex 结构，它保存了 key 和 revision 之间的映射关系。keyIndex 结构如下：
 

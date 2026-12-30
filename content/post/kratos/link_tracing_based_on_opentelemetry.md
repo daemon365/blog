@@ -21,11 +21,11 @@ seriesOrder: 7
 
 微服务架构是一个分布式的架构,会有很多个不同的服务。不同的服务之前相互调用,如果出现了错误由于一个请求经过了 N 个服务。随着业务的增加越来越多的服务之间的调用，如果没有一个工具去记录调用链，解决问题的时候就会像下面图片里小猫咪玩的毛线球一样，毫无头绪，无从下手
 
-![](/images/26c28252-3065-4999-8d40-41a67e678b53.png)
+![](/images/tracing-cat-tangled-in-yarn.png)
 
 所以需要有一个工具能够清楚的了解一个请求经过了哪些服务,顺序是如何,从而能够轻易的定位问题。
 
-![](/images/a4b9b782-7d21-4857-a59f-7b2b5b27b5a6.png)
+![](/images/distributed-tracing-rpc-call-graph.png)
 
 ### 百家争艳
 从谷歌发布 **Dapper** 后，分布式链路追踪工具越来越多，以下简单列举了一些常用的链路追踪系统
@@ -38,7 +38,7 @@ seriesOrder: 7
 ### 争锋相对？
 随着链路追踪工具越来越多，开源领域主要分为两派，一派是以 **CNCF技术委员** 会为主的  **OpenTracing** 的规范，例如 jaeger zipkin 都是遵循了**OpenTracing** 的规范。而另一派则是谷歌作为发起者的 **OpenCensus**，而且谷歌本身还是最早提出链路追踪概念的公司，后期连微软也加入了 **OpenCensus**
 
-![](/images/9d8532dc-9595-4754-80b3-11d9963c2fca.png)
+![](/images/opentracing-vs-opencensus.png)
 
 ### OpenTelemetry 诞生
 >OpenTelemetric 是一组 API、SDK、模组和集成，专为创建和管理‎‎遥测数据‎‎（如追踪、指标和日志）而设
@@ -339,6 +339,6 @@ func mongoTracer(ctx context.Context,tp trace.TracerProvider, command interface{
 
 ---
 
-![](/images/5110e166-c292-4b6d-aee8-ac55369b5061.png)
+![](/images/advanced-go-wechat-qr-white.png)
 
-![](/images/3e44cb72-7234-4f8d-b02b-0ab484c79442.gif)
+![](/images/kratos-github-star-qr-code.gif)

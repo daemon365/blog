@@ -469,4 +469,4 @@ func TestZapLogger(t *testing.T) {
 - 日志割接库 [lumberjack](https://github.com/natefinch/lumberjack)
 - 基于 zap 的日志demo [log example ](https://github.com/go-kratos/kratos/tree/main/examples/log)
 
-![](/images/df29de7c-11e2-4f40-94b1-699617bbc438.png)
+![](/images/advanced-go-wechat-qr-green.png)

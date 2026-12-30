@@ -79,7 +79,7 @@ String类型是Redis最基本的数据类型，一个Redis中字符串value最�
 
 String的数据结构为简单动态字符串(Simple Dynamic String,缩写SDS)。是可以修改的字符串，内部结构实现上类似于Java的ArrayList，采用预分配冗余空间的方式来减少内存的频繁分配.
 
-![](/images/f5606772-f15c-49ef-9c08-6b7f1e6495ea.png)
+![](/images/redis-sds-length-and-capacity.png)
 
 如图中所示，内部为当前字符串实际分配的空间capacity一般要高于实际字符串长度len。当字符串长度小于1M时，扩容都是加倍现有的空间，如果超过1M，扩容时一次只会多扩1M的空间。需要注意的是字符串最大长度为512M。
 
@@ -93,7 +93,7 @@ Redis 列表是简单的字符串列表，按照插入顺序排序。你可以�
 
 它的底层实际是个双向链表，对两端的操作性能很高，通过索引下标的操作中间的节点性能会较差。
 
-![](/images/e7492d9c-c6d9-4de0-83b5-fd6482bc3c51.png)
+![](/images/redis-doubly-linked-list.png)
 
 #### 常用命令
 
@@ -114,7 +114,7 @@ List的数据结构为快速链表quickList。
 
 首先在列表元素较少的情况下会使用一块连续的内存存储，这个结构是ziplist，也即是压缩列表。它将所有的元素紧挨着一起存储，分配的是一块连续的内存。当数据量比较多的时候才会改成quicklist。因为普通的链表需要的附加指针空间太大，会比较浪费空间。比如这个列表里存的只是int类型的数据，结构上还需要两个额外的指针prev和next。
 
-![](/images/810b0d87-7a3c-416a-87ac-66ad441e8a0a.png)
+![](/images/redis-quicklist-ziplist-nodes.png)
 
 Redis将链表和ziplist结合起来组成了quicklist。也就是将多个ziplist使用双向指针串起来使用。这样既满足了快速的插入删除性能，又不会出现太大的空间冗余。
 
@@ -210,7 +210,7 @@ zset底层使用了两个数据结构
 
 现代计算机用二进制（位） 作为信息的基础单位， 1个字节等于8位， 例如“abc”字符串是由3个字节组成， 但实际在计算机存储时将其用二进制表示， “abc”分别对应的ASCII码分别是97、 98、 99， 对应的二进制分别是01100001、 01100010和01100011，如下图
 
-![](/images/4ba572ec-0cd0-471d-8321-46012e72f259.png)
+![](/images/redis-abc-binary-encoding.png)
 
 合理地使用操作位能够有效地提高内存使用率和开发效率。
 
@@ -219,7 +219,7 @@ Redis提供了Bitmaps这个“数据类型”可以实现对位的操作：
 1. Bitmaps本身不是一种数据类型， 实际上它就是字符串（key-value） ， 但是它可以对字符串的位进行操作。
 2. Bitmaps单独提供了一套命令， 所以在Redis中使用Bitmaps和使用字符串的方法不太相同。 可以把Bitmaps想象成一个以位为单位的数组， 数组的每个单元只能存储0和1， 数组的下标在Bitmaps中叫做偏移量。
 
-![](/images/38fcab8e-c732-4d37-9712-712a307f36d1.png)
+![](/images/redis-bitmap-key-value.png)
 
 #### 命令
 
@@ -229,7 +229,7 @@ Redis提供了Bitmaps这个“数据类型”可以实现对位的操作：
 
 `setbit<key><offset><value>`设置Bitmaps中某个偏移量的值（0或1）
 
-![](/images/82e8f396-ad55-40db-b4b5-6dc9201c6e33.png)
+![](/images/redis-setbit-syntax.png)
 
 *offset:偏移量从0开始 
 
@@ -239,11 +239,11 @@ Redis提供了Bitmaps这个“数据类型”可以实现对位的操作：
 
 设置键的第offset个位的值（从0算起） ， 假设现在有20个用户，userid=1， 6， 11， 15， 19的用户对网站进行了访问， 那么当前Bitmaps初始化结果如图
 
-![](/images/b881197f-9c5a-44f1-a9ec-2f68364ca122.png)
+![](/images/redis-bitmap-visitor-offsets.png)
 
 unique:users:20201106代表2020-11-06这天的独立访问用户的Bitmaps
 
-![](/images/906ce509-1af2-45c6-9238-4ba96f69eef0.png)
+![](/images/redis-setbit-record-visits.png)
 
 注：
 
@@ -261,7 +261,7 @@ getbit<key><offset>获取Bitmaps中某个偏移量的值
 （2）实例
 获取id=8的用户是否在2020-11-06这天访问过， 返回0说明没有访问过
 
-![](/images/7585a845-40ec-4482-8c9f-03e904de86f1.png)
+![](/images/redis-getbit-check-visits.png)
 
 注：因为100根本不存在，所以也是返回0
 
@@ -296,7 +296,7 @@ bitcount K1 0 -2  ： 统计下标0到下标倒数第2，字节组中bit=1的个
 (1)格式
 bitop  and(or/not/xor) <destkey> [key…]
 
-![](/images/8a7cd908-8bf4-4a7e-8811-9c572487fea9.png)
+![](/images/redis-bitop-syntax.png)
 
 bitop是一个复合操作， 它可以做多个Bitmaps的and（交集） 、 or（并集） 、 not（非） 、 xor（异或） 操作并将结果保存在destkey中。
 
@@ -338,13 +338,13 @@ bitop and unique:users:and:20201104_03
 
 unique:users:20201103unique:users:20201104
 
-![](/images/06377b31-60a0-455e-97c8-7febdf1a07ea.png) 
+![](/images/redis-bitop-and-visitor-count.png)
 
-![](/images/7ee5ed4d-b2bd-43d4-b7a7-5c26c7562a28.png)
+![](/images/redis-bitmap-user-intersection.png)
 
 计算出任意一天都访问过网站的用户数量（例如月活跃就是类似这种） ， 可以使用or求并集
 
-![](/images/0a8dfb0f-51f5-4caa-a615-0304b5f4bbf9.png)
+![](/images/redis-bitop-or-user-count.png)
 
 #### Bitmaps与set对比
 
@@ -405,11 +405,11 @@ Redis HyperLogLog 是用来做基数统计的算法，HyperLogLog 的优点是�
 
 pfadd <key>< element> [element ...]  添加指定元素到 HyperLogLog 中
 
-![](/images/62e21699-dc0f-46bd-82cb-029f3222fbc7.png)
+![](/images/redis-pfadd-syntax.png)
 
 （2）实例
 
-![](/images/c2f7d56a-b3f5-4a35-9b22-d974527449b0.png)
+![](/images/redis-pfadd-duplicate-element.png)
 
 ​	将所有元素添加到指定HyperLogLog数据结构中。如果执行命令后HLL估计的近似基数发生变化，则返回1，否则返回0。
 
@@ -419,11 +419,11 @@ pfadd <key>< element> [element ...]  添加指定元素到 HyperLogLog 中
 
 pfcount<key> [key ...] 计算HLL的近似基数，可以计算多个HLL，比如用HLL存储每天的UV，计算一周的UV可以使用7天的UV合并计算即可
 
-![](/images/f809026c-fc64-48fe-be04-706e6cc41f44.png)
+![](/images/redis-pfcount-syntax.png)
 
 （2）实例
 
-![](/images/c2f7d56a-b3f5-4a35-9b22-d974527449b0.png)
+![](/images/redis-pfadd-duplicate-element.png)
 
 3、pfmerge
 
@@ -431,11 +431,11 @@ pfcount<key> [key ...] 计算HLL的近似基数，可以计算多个HLL，比如
 
 pfmerge<destkey><sourcekey> [sourcekey ...]  将一个或多个HLL合并后的结果存储在另一个HLL中，比如每月活跃用户可以使用每天的活跃用户来合并计算可得
 
-![](/images/631183a5-9ff4-48b7-ac89-fbdd7789d129.png)
+![](/images/redis-pfmerge-syntax.png)
 
 （2）实例
 
-![](/images/dfd3ee89-78e6-42ce-a229-dc9cefd1cec4.png)
+![](/images/redis-pfmerge-pfcount-example.png)
 
 ###  Geospatial
 
@@ -451,7 +451,7 @@ Redis 3.2 中增加了对GEO类型的支持。GEO，Geographic，地理信息的
 
 geoadd<key>< longitude><latitude><member> [longitude latitude member...]  添加地理位置（经度，纬度，名称）
 
-![](/images/05ef798c-3889-4c03-91d4-90b1f15c9956.png)
+![](/images/redis-geoadd-syntax.png)
 
 2）实例
 
@@ -459,7 +459,7 @@ geoadd china:city 121.47 31.23 shanghai
 
 geoadd china:city 106.50 29.53 chongqing 114.05 22.52 shenzhen 116.38 39.90 beijing 
 
-![](/images/8ac8b0f3-9cfb-40e5-9cb9-8ef5b49ec1b6.png)
+![](/images/redis-geoadd-chinese-cities.png)
 
 两极无法直接添加，一般会下载城市数据，直接通过 Java 程序一次性导入。
 
@@ -475,11 +475,11 @@ geoadd china:city 106.50 29.53 chongqing 114.05 22.52 shenzhen 116.38 39.90 beij
 
 geopos  <key><member> [member...]  获得指定地区的坐标值
 
-![](/images/d0233779-9639-4787-8e99-3283ac7e855e.png)
+![](/images/redis-geopos-syntax.png)
 
 （2）实例
 
-![](/images/71ab3c6c-66ca-4a71-b6d2-f16555a3e548.png)
+![](/images/redis-geopos-shanghai.png)
 
 3、geodist 
 
@@ -487,13 +487,13 @@ geopos  <key><member> [member...]  获得指定地区的坐标值
 
 geodist<key><member1><member2>  [m|km|ft|mi ]  获取两个位置之间的直线距离
 
-![](/images/ed4cb462-5939-4c09-9392-bd6c6b50dec6.png)
+![](/images/redis-geodist-syntax.png)
 
 （2）实例
 
 获取两个位置之间的直线距离
 
-![](/images/c5817ee3-a137-430a-9734-c3a51179382f.png)
+![](/images/redis-geodist-beijing-shanghai.png)
 
 单位：
 
@@ -513,10 +513,10 @@ ft 表示单位为英尺。
 
 georadius<key>< longitude><latitude>radius m|km|ft|mi  以给定的经纬度为中心，找出某一半径内的元素
 
-![](/images/63d0253a-d296-4b59-9b3a-0cda8db7167f.png)
+![](/images/redis-georadius-syntax.png)
 
 经度 纬度 距离 单位 
 
 （2）实例
 
-![](/images/bd56b575-3eab-442e-aa42-fb8768d47bb1.png)
+![](/images/redis-georadius-cities-within-1000km.png)

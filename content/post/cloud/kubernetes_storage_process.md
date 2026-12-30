@@ -17,7 +17,7 @@ PV（PersistentVolume）是集群中的一块存储资源，可以是 NFS、iSCS
 
 ### 静态创建存储卷
 
-![](/images/e1e2ee82-b5ea-4edb-a587-b1d5860f81d9.png)
+![](/images/kubernetes-static-volume-provisioning.png)
 
 也就是我们手动创建一个pv和pvc，然后将pv和pvc绑定，然后pod使用pvc，这样就可以使用pv了。
 
@@ -278,7 +278,7 @@ StorageClass 是 Kubernetes 中用来定义存储卷的类型的资源对象，S
 
 动态创建存储卷相比静态创建存储卷，少了集群管理员的干预，流程如下图所示：
 
-![](/images/7cc8ddd7-1c7d-430d-9332-d7da9d4a2752.png)
+![](/images/kubernetes-dynamic-volume-provisioning.png)
 
 创建一个 StorageClass pvc pod
 
@@ -555,24 +555,24 @@ spec:
 
 持久化存储流程图如下：
 
-![](/images/d0dd40b9-6ce3-40bc-a048-0b3f1653d952.jpg)
+![](/images/kubernetes-csi-volume-lifecycle.jpg)
 
 ### Provisioner
 
 当部署 csi-controller 时 ，会启动一个伴生容器，项目地址为 `https://github.com/kubernetes-csi/external-provisioner`  这个项目是一个 csi 的 provisioner
 它会监控属于自己的pvc，当有新的pvc创建时，会调用 csi 的 createVolume 方法，创建一个 volume，然后创建一个 pv。当 pvc 删除时，会调用 csi 的 deleteVolume 方法，然后删除 volume 和 pv。
 
-![](/images/8556b88f-a2a3-447a-a2ac-e0ed179e3b24.png)
+![](/images/kubernetes-csi-volume-provisioning.png)
 
-![](/images/06af3f24-bdbc-44be-a08a-36f1da8ab8c5.png)
+![](/images/kubernetes-csi-volume-deletion.png)
 
 ### Attacher
 
 external-attacher 也是 csi-controller 的伴生容器，项目地址为 `https://github.com/kubernetes-csi/external-attacher` 这个项目是一个 csi 的 attacher, 它会监控 AttachDetachController 资源，当有新的资源创建时，会调用 csi 的 controllerPublishVolume 方法，挂载 volume 到 node 上。当资源删除时，会调用 csi 的 controllerUnpublishVolume 方法，卸载 volume。
 
-![](/images/d4f2c430-8b28-43e6-b150-960db81b6bf7.png)
+![](/images/kubernetes-csi-volume-attach.png)
 
-![](/images/2486b91a-6a5a-476a-8795-a69305dd6011.png)
+![](/images/kubernetes-csi-volume-detach.png)
 
 ### Snapshotter
 
@@ -582,9 +582,9 @@ external-snapshotter 也是 csi-controller 的伴生容器，项目地址为 `ht
 
 csi-node 是一个 kubelet 的插件，所以它需要每个节点上都运行，当 pod 创建时，并且 VolumeAttachment 的 .spec.Attached 时，kubelet 会调用 csi 的 NodeStageVolume 函数，之后插件（csiAttacher）调用内部 in-tree CSI 插件（csiMountMgr）的 SetUp 函数，该函数内部会调用 csi 的 NodePublishVolume 函数，挂载 volume 到 pod 上。当 pod 删除时，kubelet 观察到包含 CSI 存储卷的 Pod 被删除，于是调用内部 in-tree CSI 插件（csiMountMgr）的 TearDown 函数，该函数内部会通过 unix domain socket 调用外部 CSI 插件的 NodeUnpublishVolume 函数。kubelet 调用内部 in-tree CSI 插件（csiAttacher）的 UnmountDevice 函数，该函数内部会通过 unix domain socket 调用外部 CSI 插件的 NodeUnstageVolume 函数。
 
-![](/images/d6bd8e82-8227-4e1e-9764-c66a34572398.png)
+![](/images/kubernetes-csi-volume-mount.png)
 
-![](/images/b8a8b74d-4c97-4dcd-a097-20b59561b107.png)
+![](/images/kubernetes-csi-volume-unmount.png)
 
 ### csi-node-driver-registrar
 

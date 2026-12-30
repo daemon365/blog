@@ -21,7 +21,7 @@ select * from T where ID=10；
 
 下面我给出的是 MySQL 的基本架构示意图，从中你可以清楚地看到 SQL 语句在 MySQL 的各个功能模块中的执行过程。
 
-![](/images/38d96a46-fa16-4ba4-8387-a766566d030d.png)
+![](/images/mysql-query-execution-flow.png)
 
 大体上，MySQL 分为 Server 层和存储引擎层两部分。
 

@@ -17,7 +17,7 @@ seriesOrder: 2
 
 超时控制，使我们的服务之间调用可以快速抛错。比如API接口设置1s超时API调用A服务用了500ms，服务A调用和服务B用了600ms，n那么现在已经超时，还要调用服务C等等，再返回超时错误吗？这回事使服务C后面的链路做了无用功，浪费服务器资源。
 
-![](/images/44cc09fe-c961-4cb6-af02-ea19c60f44c3.png)
+![](/images/microservice-call-chain-timeout.png)
 
 ## GRPC的截止时间
 
@@ -28,7 +28,7 @@ seriesOrder: 2
 ProductMgt 服务的业务逻辑将延迟时间增加了 20 毫秒。 随后， ProductMgt 服务的调用逻 辑触发了超出截止时间的场景，并且传播回客户端应用程序。因此，在使用截止时间时， 要明确它们适用于所有服务场景。
 
 
-![](/images/29faba9a-1bc6-41bc-a376-5868f2bb82b9.png)
+![](/images/grpc-deadline-propagation.png)
 
 ```go
 conn, err := grpc.Dial(address, grpc.WithInsecure()) 

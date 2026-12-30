@@ -18,7 +18,7 @@ seriesOrder: 4
 
 隔离，本质上是对系统或资源进行分割，从而实现当系统发生故障时能限定传播范围和影响范围，即发生故障后只有出问题的服务不可用，保证其他服务仍然可用。
 
-![](/images/bc26357f-7699-40e1-b00e-4ca4996b5e85.png)
+![](/images/microservice-request-routing-isolation.png)
                     
 ## 服务隔离
 
@@ -33,7 +33,7 @@ seriesOrder: 4
 - 海量存储空间，无需考虑存储架构升级。
 - 静态CDN带宽加速，延迟低。
 
-![](/images/583bfe49-86ce-4e4b-b7b1-fef33a6a9ae8.png)
+![](/images/cdn-static-dynamic-content-separation.png)
 
 archive: 稿件表，存储稿件的名称、作者、分类、tag、状态等信息，表示稿件的基本信息。 在一个投稿流程中，一旦稿件创建改动的频率比较低。 archive_stat: 稿件统计表，表示稿件的播放、点赞、收藏、投币数量，比较高频的更新。 随着稿件获取流量，稿件被用户所消费，各类计数信息更新比较频繁。 MySQL BufferPool 是用于缓存 DataPage 的，DataPage 可以理解为缓存了表的行，那么如果频繁更新 DataPage 不断会置换，会导致命中率下降的问题，所以我们在表设计中，仍然可以沿用类似的思路，其主表基本更新，在上游 Cache 未命中，透穿到 MySQL，仍然有 BufferPool 的缓存。
 
@@ -61,7 +61,7 @@ archive: 稿件表，存储稿件的名称、作者、分类、tag、状态等�
 
 假设系统存在商品服务、用户服务和订单服务3个微服务，通过设置运行时环境得到3个服务一共使用200个线程，客户端调用这3个微服务共享线程池时可能会引发服务雪崩，将线程分别隔离后则不会触发整体雪崩。
 
-![](/images/76ca5d29-3442-44ce-a408-98d5f89de10b.png)
+![](/images/microservice-thread-pool-isolation.png)
 
 ### 进程
 
@@ -83,7 +83,7 @@ archive: 稿件表，存储稿件的名称、作者、分类、tag、状态等�
 
 将某些服务单独部署成集群，或对于某些服务可以进行分组集群管理，某一个集群出现问题之后就不会影响到其他集群，从而实现隔离。 
 
-![](/images/adca81f8-c0a6-4ce2-9db3-025e103763d1.png)
+![](/images/microservice-cluster-isolation.png)
 
 ## 参考文章
 

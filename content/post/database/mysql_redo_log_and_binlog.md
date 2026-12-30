@@ -25,7 +25,7 @@ update T set c=c+1 where ID=2;
 
 前面我有跟你介绍过 SQL 语句基本的执行链路，这里我再把那张图拿过来，你也可以先简单看看这个图回顾下。首先，可以确定的说，查询语句的那一套流程，更新语句也是同样会走一遍。
 
-![](/images/38d96a46-fa16-4ba4-8387-a766566d030d.png)
+![](/images/mysql-query-execution-flow.png)
 
 1. 通过连接器，客户端与 MySQL 建立连接
 2. update 语句会把 T 表上的所有查询缓存结果清空
@@ -50,7 +50,7 @@ redo log 是 InnoDB 存储引擎层的日志，又称重做日志文件，redo l
 
 redo log 是固定大小的，比如可以配置为一组 4 个文件，每个文件的大小是 1GB，那么日志总共就可以记录 4GB 的操作。从头开始写，写到末尾就又回到开头循环写，如下图所示。
 
-![](/images/05008dc5-c009-4d58-9a2b-2d981007284d.png)
+![](/images/mysql-redo-log-ring.png)
 
 图中展示了一组 4 个文件的 redo log 日志，checkpoint 是当前要擦除的位置，擦除记录前需要先把对应的数据落盘（更新内存页，等待刷脏页）。write pos 到 checkpoint 之间的部分可以用来记录新的操作，如果 write pos 和 checkpoint 相遇，说明 redolog 已满，这个时候数据库停止进行数据库更新语句的执行，转而进行 redo log 日志同步到磁盘中。checkpoint 到 write pos 之间的部分等待落盘（先更新内存页，然后等待刷脏页）。
 
@@ -82,7 +82,7 @@ redo log 和 binlog 区别：
 
 update 语句的执行流程图，图中浅色框表示是在 InnoDB 内部执行的，深色框表示是在执行器中执行的。
 
-![](/images/935ffe42-60a8-4ca1-a65b-475486ac3827.png)
+![](/images/mysql-update-two-phase-commit.png)
 
 ## 两阶段提交
 

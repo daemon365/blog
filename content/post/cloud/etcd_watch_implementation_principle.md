@@ -628,7 +628,7 @@ func (ws *watchStream) RequestProgressAll() bool {
 
 ## watchable
 
-![watchable 架构图](/images/ad802824-86e0-42a7-b84d-d2dfe2076620.png)
+![watchable 架构图](/images/etcd-watcher-state-transitions.png)
 
 `watchableStore` 才是 watch 机制真正的事件引擎，它实现了 `watchable` 接口，维护了 synced、unsynced、victims 三组 watcher，并通过两个后台 goroutine 持续驱动事件推送。
 

@@ -25,7 +25,7 @@ make ： `ch := make(chan struct{})`
 
 无缓冲信道的本质是保证同步。
 
-![](/images/3f53ded4-19e7-43d2-981b-a44bf8a04de8.png)
+![](/images/go-unbuffered-channel-handoff.png)
 
 无缓冲channel在消息发送时需要接收者就绪。声明无缓冲channel的方式是不指定缓冲大小。以下是一个列子：
 
@@ -108,7 +108,7 @@ foo
 
 buffered channel 具有容量，因此其行为可能有点不同。当 goroutine 试图将资源发送到缓冲通道，而该通道已满时，该通道将锁住 goroutine并使其等待缓冲区可用。如果通道中有空间，发送可以立即进行，goroutine 可以继续。当goroutine 试图从缓冲通道接收数据，而缓冲通道为空时，该通道将锁住 goroutine 并使其等待资源被发送。
 
-![](/images/1dd9d417-4fff-4650-a111-0c8062f6cb0a.png)
+![](/images/go-buffered-channel-transfer.png)
 
 ```go
 package main
@@ -152,11 +152,11 @@ message:bar
 
 通过Go工具trace中的`synchronization blocking profile`来查看测试程序被同步原语阻塞所消耗的时间。接收时的耗时对比：无缓冲channel为9毫秒，缓冲大小为50的channel为1.9毫秒。
 
-![](/images/f28ef331-7779-49d3-acbb-754ab88a5cd2.png)
+![](/images/go-channel-receive-blocking-profile.png)
 
 发送时的耗时对比：有缓冲channel将耗时缩小了五倍。
 
-![](/images/a60dbc3e-190a-46af-96d1-44c80f2892bd.png)
+![](/images/go-channel-send-blocking-profile.png)
 
 - Send 先于 Receive 发生。
 - 好处: 延迟更小。

@@ -30,7 +30,7 @@ Kubelet执行以下几项重要功能：
 
 ## kubelet 架构
 
-![](/images/52795638-fd1a-4286-bfc7-170869122330.png)
+![](/images/kubelet-component-architecture.png)
 
 kubelet 的架构由 N 多的组件组成，下面简单介绍下比较重要的几个：
 

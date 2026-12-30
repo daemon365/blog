@@ -34,7 +34,7 @@ client-go是使用Kubernetes API的标准方式，是Kubernetes生态系统中�
 
 client-go 中包含四种client，`RestClient`, `ClientSet`，`DynamicClient`和`DiscoveryClient`。
 
-![](/images/ee8f5899-aa4e-45a6-b240-dcec971e9cd7.png)
+![](/images/client-go-rest-client-architecture.png)
 
 `ClientSet`，`DynamicClient`，`DiscoveryClient`都是`RestClient`上的封装
 
@@ -373,7 +373,7 @@ name:pods group:metrics.k8s.io version:v1beta1
 
 ## informer indexer  lister机制
 
-![](/images/c42bc0af-cbf6-4ee4-ae5d-bc954b5c594f.png)
+![](/images/client-go-informer-indexer-workflow.png)
 
 上图展示了自定义控制器的工作方式。在虚线上方，是client-go包的informer和indexer工作方式。informer负责监听Kubernetes API资源对象的变化，如创建、更新、删除等操作，并将这些变化通知给indexer进行索引和缓存。而indexer则是将API对象进行索引，以便在需要时快速地访问它们。lister则是对indexer的封装，提供了一种简单的方式来获取已经索引的对象列表，以供代码中的其他部分使用。这种分层结构的设计使得client-go可以高效地处理Kubernetes资源对象的变化，并在应用程序中方便地使用这些资源对象。
 

@@ -23,9 +23,9 @@ Thrift为服务器端程序提供了很多的工作模式，例如：线程池�
 
 ## thrift的协议结构
 
-![](/images/db700a52-4aa0-49f2-aa47-2fd759a99b44.png)
+![](/images/thrift-client-server-protocol-stack.png)
 
-![](/images/767a4b7a-7cfd-44a0-a616-263a3b3bc501.png)
+![](/images/thrift-hello-service-layers.png)
 
 Thrift是一种c/s的架构体系。TServer主要任务是高效的接受客户端请求，并将请求转发给Processor处理。
 

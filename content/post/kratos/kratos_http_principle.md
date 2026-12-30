@@ -231,7 +231,7 @@ func callHTTP() {
 
 核心流程为下图 ：
 
-![](/images/4fe2f5ff-fbaf-462f-8fd1-1fcced329791.jpg)
+![](/images/kratos-http-server-request-flow.jpg)
 
 首先新建一个struct 并实现 http_pb.go种 GreeterHTTPServer interface  的方法，GreeterHTTPServer的命名方式为protobuf文件中的 `service`+`HTTPServer`，interface的方法为`protobuf`中使用`google.api.http`生命http路由所有的method。
 

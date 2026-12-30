@@ -23,7 +23,7 @@ nginx是一个开源的，支持高性能，高并发的www服务和代理服务
 
 *   支持异步网络i/o事件模型epoll
 
-![](/images/dc084576-25fe-47fa-8e36-1d1fe8db3ec9.png)
+![](/images/nginx-tengine-logos.png)
 
 Tengine是由淘宝网发起的Web服务器项目。它在Nginx的基础上，针对大访问量网站的需求，添加了很多高级功能和特性。T目标是打造一个高效、稳定、安全、易用的Web平台。
 
@@ -163,7 +163,7 @@ Nginx主配置文件/etc/nginx/nginx.conf是一个纯文本类型的文件，整
 
 ## Nginx虚拟主机
 
-![](/images/e80f2fe0-5b85-4950-a786-a5a30f44b988.png)
+![](/images/nginx-name-based-virtual-hosts.png)
 
 如果每台linux服务器只运行了一个小网站，那么人气低，流量小的草根站长需要承担高额的服务器租赁费，也造成了硬件资源浪费。
 
@@ -191,7 +191,7 @@ server {
 
 ### 打开status页面
 
-![](/images/90bda898-2c6c-4612-bb5f-72433e9eb7de.png)
+![](/images/nginx-stub-status-output.png)
 
 ### nginx status
 
@@ -207,7 +207,7 @@ server {
 
 ## Nginx代理
 
-![](/images/8aa82310-fd35-4141-8d05-8de26f743359.png)
+![](/images/nginx-forward-vs-reverse-proxy.png)
 
 ### 正向代理
 
@@ -215,13 +215,13 @@ server {
 
 **我是一个用户，我访问不了某网站，但是我能访问一个代理服务器，这个代理服务器呢，他能访问那个我不能访问的网站，于是我先连上代理服务器，告诉他我需要那个无法访问网站的内容，代理服务器去取回来，然后返回给我。**
 
-![](/images/93079d1b-f954-4186-9b63-87c2b6e41bc0.png)
+![](/images/nginx-forward-proxy-flow.png)
 
 ### 反向代理
 
 **对于客户端而言，代理服务器就像是原始服务器。**
 
-![](/images/0522f89f-ef63-446a-b56f-6d3f9fef9c2b.png)
+![](/images/nginx-reverse-proxy-firewall.png)
 
 nginx实现负载均衡的组件
 
@@ -293,11 +293,11 @@ nginx: the configuration file /opt/nginx1-12/conf/nginx.conf syntax is ok nginx:
 
 master端日志
 
-![](/images/57ad1e96-caff-4c4c-9b63-ed96c680a6b8.png)
+![](/images/nginx-proxy-access-log-client-ip.png)
 
 slave端日志
 
-![](/images/e20296de-f515-413e-8e3c-38e62010c320.png)
+![](/images/nginx-backend-access-log-proxy-ip.png)
 
 ## LOCALTION
 

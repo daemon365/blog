@@ -24,7 +24,7 @@ seriesOrder: 3
 
 令牌桶速率限制算法: `golang.org/x/time/rate`
 
-![](/images/51a3b153-ddc8-4d86-93e4-5610b49bcf96.png)
+![](/images/rate-limiting-token-bucket.png)
 
 ## 漏桶算法
 
@@ -37,7 +37,7 @@ seriesOrder: 3
 
 漏桶率限制算法: go.uber.org/ratelimit
 
-![](/images/3359127c-5aa1-42e5-bb12-c1f59880c50f.png)
+![](/images/rate-limiting-leaky-bucket.png)
 
 ## 过载保护
 
@@ -66,9 +66,9 @@ seriesOrder: 3
 
 利特尔法则由麻省理工大学斯隆商学院（MIT Sloan School of Management）的教授 John Little﹐于 1961 年所提出与证明。它是一个有关提前期与在制品关系的简单数学公式，这一法则为精益生产的改善方向指明了道路。 —- [MBA 智库百科 (mbalib.com)](https://wiki.mbalib.com/wiki/利特尔法则)
 
-![](/images/90d947b6-d2a4-4179-968e-fab77cca6f69.png)
+![](/images/littles-law-customer-queue.png)
 
-![](/images/f0f01256-91b8-4874-b0db-5e8b375e1e46.png)
+![](/images/littles-law-flow-bottleneck.png)
 
 如上图所示，如果我们开一个小店，平均每分钟进店 2 个客人(λ)，每位客人从等待到完成交易需要 4 分钟(W)，那我们店里能承载的客人数量就是 2 * 4 = 8 个人
 
@@ -90,15 +90,15 @@ seriesOrder: 3
 - Inflight: 当前服务中正在进行的请求的数量。
 - Pass&RT: 最近5s，pass 为每100ms采样窗口内成功请求的数量，rt 为单个采样窗口中平均响应时间。
 
-![](/images/6dbc84ba-a083-4c70-b5f6-f0abe8149f03.png)
+![](/images/ewma-bias-correction.png)
 
-![](/images/4408995c-1d9d-4a95-be14-be8feb329dce.png)
+![](/images/sliding-window-sampling-buckets.png)
 
 - 我们使用 CPU 的滑动均值(CPU > 800)作为启发阈值，一旦触发进入到过载保护阶段，算法为：(pass* rt) < inflight
 - 限流效果生效后，CPU 会在临界值(800)附近抖动，如果不使用冷却时间，那么一个短时间的 CPU 下降就可能导致大量请求被放行，严重时会打满 CPU。
 - 在冷却时间后，重新判断阈值(CPU > 800 )，是否持续进入过载保护。
 
-![](/images/0567b758-0a00-4ff5-9a8c-901e38d242f5.png)
+![](/images/overload-protection-cooldown-benchmark.png)
 
 ## 什么是限流
 
@@ -114,7 +114,7 @@ seriesOrder: 3
 - 按照优先级丢弃。
 - 拒绝请求也需要成本。
 
-![](/images/cd9b2488-c5fb-47c4-b40a-4d6d8819c692.png)
+![](/images/rate-limiter-throughput-chart.png)
 
 ## 分布式限流
 
@@ -127,7 +127,7 @@ seriesOrder: 3
 
   - 从获取单个 quota 升级成批量 quota。quota: 表示速率，获取后使用令牌桶算法来限制。
 
-![](/images/84f00d9e-14d6-4791-9240-b95f2d60159b.png)
+![](/images/redis-distributed-rate-limiter.png)
 
 - 每次心跳后，异步批量获取 quota，可以大大减少请求 redis 的频次，获取完以后本地消费，基于令牌桶拦截。
 - 每次申请的配额需要手动设定静态值略欠灵活，比如每次要20，还是50。
@@ -138,7 +138,7 @@ seriesOrder: 3
 
 - 我们经常面临给一组用户划分稀有资源的问题，他们都享有等价的权利来获取资源，但是其中一些用户实际上只需要比其他用户少的资源。
 
-![](/images/c18c4e61-f29e-41fc-aba7-d254a1e20be7.png)
+![](/images/token-bucket-quota-updates.png)
 
 那么我们如何来分配资源呢？一种在实际中广泛使用的分享技术称作“最大最小公平分享”(Max-Min Fairness)。
 直观上，公平分享分配给每个用户想要的可以满足的最小需求，然后将没有使用的资源均匀的分配给需要‘大资源’的用户。
@@ -148,9 +148,9 @@ seriesOrder: 3
 - 不存在用户得到的资源超过自己的需求。
 - 未得到满足的用户等价的分享资源。
 
-![](/images/bc3758b8-71b6-4298-9b43-a988c25f808e.png)
+![](/images/max-min-fairness-allocation.png)
 
-![](/images/2f213e58-59a8-48d9-9def-8f1b6d30230c.png)
+![](/images/rate-limiting-strategies-comparison.png)
 
 ## 限流的重要性
 
@@ -173,7 +173,7 @@ gRPC 系统之间，需要自动传递重要性信息。如果后端接受到请
 - **服务依赖的资源出现大量错误。**
 - **某个用户超过资源配额时，后端任务会快速拒绝请求，返回“配额不足”的错误，但是拒绝回复仍然会消耗一定资源。有可能后端忙着不停发送拒绝请求，导致过载。**
 
-![](/images/bb7a5dcf-2c93-484a-9d81-58cd9fc37564.png)
+![](/images/circuit-breaker-state-transitions.png)
 
 如上图所示，熔断器存在三个状态:
 
@@ -195,14 +195,14 @@ max(0, (requests - K*accepts) / (requests + 1))
 
 这个算法的好处是不会直接一刀切的丢弃所有请求，而是计算出一个概率来进行判断，当成功的请求数量越少，K越小的时候 requests−K∗accepts 的值就越大，计算出的概率也就越大，表示这个请求被丢弃的概率越大
 
-![](/images/0fb2f1dd-bde2-4ea0-a684-32c6432b0170.png)
+![](/images/sre-adaptive-throttling-chart.png)
 
 ## Gutter
 
 基于熔断的 gutter kafka ，用于接管自动修复系统运行过程中的负载，这样只需要付出10%的资源就能解决部分系统可用性问题。
 我们经常使用 failover 的思路，但是完整的 failover 需要翻倍的机器资源，平常不接受流量时，资源浪费。高负载情况下接管流量又不一定完整能接住。所以这里核心利用熔断的思路，是把抛弃的流量转移到 gutter 集群，如果 gutter 也接受不住的流量，重新回抛到主集群，最大力度来接受。
 
-![](/images/e4c6bd90-f754-4511-a3dd-b1bf7534b541.png)
+![](/images/kafka-gateway-failover.png)
 
 ## 客户端流控
 
@@ -211,11 +211,11 @@ positive feedback: 用户总是积极重试，访问一个不可达的服务。
 - 客户端需要限制请求频次，retry backoff 做一定的请求退让。
 - 可以通过接口级别的error_details，挂载到每个 API 返回的响应里。
 
-![](/images/c77189a6-f8f5-4fd9-b831-a32ef231ad4d.png)
+![](/images/google-rpc-retry-info-response.png)
 
-![](/images/325019ac-8b8e-4615-abbd-9050afe79c65.png)
+![](/images/http-error-retry-cooldown.png)
 
-![](/images/c42b5eb8-1c45-485b-8c33-92c9bd7009e1.png)
+![](/images/go-exponential-backoff-jitter.png)
 
 ## 参考文章
 

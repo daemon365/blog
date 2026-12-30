@@ -27,7 +27,7 @@ categories:
 
 ## http包的运行流程
 
-![](/images/8f5c944f-7915-4f74-8efe-e9253fea0c5d.png)
+![](/images/go-http-server-socket-flow.png)
 
 ### http包如何实现高并发
 
@@ -420,7 +420,7 @@ func main() {
 }
 ```
 
-将上面的代码编译之后执行，打开你电脑上的浏览器在地址栏输入127.0.0.1:9090回车，此时就能够看到如下页面了。![](/images/c35e630d-731a-4c19-af21-01ab6838d42f.png)
+将上面的代码编译之后执行，打开你电脑上的浏览器在地址栏输入127.0.0.1:9090回车，此时就能够看到如下页面了。![](/images/go-http-hello-shahe-response.png)
 
 ### 自定义Server
 

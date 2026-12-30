@@ -646,7 +646,7 @@ Bucket.FillPercent 记录 node 的填充百分比。当 node 的已用空间超�
 
 bucket 存储方式：
 
-![](/images/04c8dda1-ff6f-4ae5-9162-bf31819e9a9c.png)
+![](/images/boltdb-bucket-storage-layout.png)
 
 ### 遍历 cursor
 

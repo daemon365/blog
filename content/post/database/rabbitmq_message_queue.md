@@ -106,7 +106,7 @@ Channel 是我们与 RabbitMQ 打交道的最重要的一个接口，我们大�
 
 > 路由模式，发布订阅模式，主题模式，这些工作模式我们下面会讲。
 
-![](/images/4ec0abac-6b64-4401-b5a0-d538e4121932.png)
+![](/images/rabbitmq-exchange-types.png)
 
 ### Queue
 
@@ -124,7 +124,7 @@ Virutal host 也叫虚拟主机，一个 VirtualHost 下面有一组不同 Exchn
 
 如果要类比的话，我们可以把 Virtual host 比作 MySQL 中的数据库，通常我们在使用 MySQL 时，会为不同的项目指定不同的数据库，同样的，在使用 RabbitMQ 时，我们可以为不同的应用程序指定不同的 Virtual host。
 
-![](/images/4ee9330b-d0fc-4dc9-bc74-e05fb06d40c7.png)
+![](/images/rabbitmq-routing-key-message-flow.png)
 
 请参考：[www.rabbitmq.com/getstarted.…](https://www.rabbitmq.com/getstarted.html)
 
@@ -132,7 +132,7 @@ Virutal host 也叫虚拟主机，一个 VirtualHost 下面有一组不同 Exchn
 
 simple 模式，是 RabbitMQ 几种模式中最简单的一种模式，其结构如下图所示：
 
-![](/images/6f7e393f-d4c7-406b-a1c2-221319cadf7f.png)
+![](/images/rabbitmq-simple-queue.png)
 
 从上面的示意图，我们可以看出`simple`模式有以下几个特征：
 
@@ -221,7 +221,7 @@ func main() {
 
 在 simple 模式下只有一个生产者和消费者，当生产者生产消息的速度大于消费者的消费速度时，我们可以添加一个或多个消费者来加快消费速度，这种在 simple 模式下增加消费者的模式，称为 work 模式，如下图所示：
 
-![](/images/21606601-f4d0-4f45-a1e6-f5416d66f646.png)
+![](/images/rabbitmq-work-queue.png)
 
 work 模式有以下两个特征：
 
@@ -378,7 +378,7 @@ work 模式可以将消息转到多个消费者，但每条消息只能由一个
 
 这时候就需要发布 / 订阅模式，其示意图如下所示：
 
-![](/images/86400d5c-7cc7-4170-ac4a-4aea2aa15fa8.png)
+![](/images/rabbitmq-fanout-exchange.png)
 
 从上面的示意图我们可以看出来，在发布 / 订阅模式下，需要指定发送到哪个 Exchange 中，上面图中的 X 表示 Exchange。
 
@@ -558,7 +558,7 @@ func main() {
 
 前面几种模式，消息的目标队列无法由生产者指定，而在路由模式下，消息的目标队列，可以由生产者指定，其示意图如下所示：
 
-![](/images/3e912744-2919-4a56-b42a-87b67d02d096.png)
+![](/images/rabbitmq-direct-exchange-routing.png)
 
 - 路由模式下`Exchange`的 type 为`direct`。
 - 消息的目标队列可以由生产者按照`routingKey`规则指定。
@@ -754,7 +754,7 @@ func main() {
 
 主题模式是在路由模式的基础上，将路由键和某模式进行匹配。其中`#`表示匹配多个词，`*`表示匹配一个词，消费者可以通过某种模式的 BindKey 来达到订阅某个主题消息的目的，如示意图如下所示：
 
-![](/images/f7433c1b-3743-405a-8107-47f918379334.png)
+![](/images/rabbitmq-topic-exchange-wildcards.png)
 
 - 主题模式 Exchange 的 type 取值为 topic。
 - 一条消息可以被多个消费者获取。
@@ -939,7 +939,7 @@ func main() {
 
 从下图可以大致看出消息的流向：
 
-![](/images/47f80fb8-4a5d-4f84-bd2c-21fac99107a0.png)
+![](/images/rabbitmq-delay-and-dead-letter-queues.png)
 
 生产者生产一条延时消息，根据需要延时时间的不同，利用不同的routingkey将消息路由到不同的延时队列，每个队列都设置了不同的TTL属性，并绑定在同一个死信交换机中，消息过期后，根据routingkey的不同，又会被路由到不同的死信队列中，消费者只需要监听对应的死信队列进行处理即可。
 

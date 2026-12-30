@@ -183,7 +183,7 @@ func (b *Breaker) MarkFailed() {
 
 ## 流程图
 
-![](/images/304df75e-973a-4a9f-8bcd-c1f5315092b4.png)
+![](/images/kratos-circuit-breaker-flow.png)
 
 ## 原文地址
 
@@ -191,6 +191,6 @@ func (b *Breaker) MarkFailed() {
 
 ---
 
-![](/images/5110e166-c292-4b6d-aee8-ac55369b5061.png)
+![](/images/advanced-go-wechat-qr-white.png)
 
-![](/images/3e44cb72-7234-4f8d-b02b-0ab484c79442.gif)
+![](/images/kratos-github-star-qr-code.gif)

@@ -42,7 +42,7 @@ https://github.com/boltdb/bolt 这个项目已经不维护了,  [etcd](https://e
 
 ## 架构图
 
-![boltdb](/images/6f10d17d-ca52-4fd0-a600-e92a9fc99d36.png)
+![boltdb](/images/boltdb-file-and-page-layout.png)
 
 ## 引入
 

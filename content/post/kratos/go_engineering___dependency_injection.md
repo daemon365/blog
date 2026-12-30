@@ -482,6 +482,6 @@ wire 还有更多功能，比如 cleanup, bind 等等，请参考官方文档来
 
 ---
 
-![](/images/5110e166-c292-4b6d-aee8-ac55369b5061.png)
+![](/images/advanced-go-wechat-qr-white.png)
 
-![](/images/3e44cb72-7234-4f8d-b02b-0ab484c79442.gif)
+![](/images/kratos-github-star-qr-code.gif)

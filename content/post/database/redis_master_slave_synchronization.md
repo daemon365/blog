@@ -14,7 +14,7 @@ seriesOrder: 3
 
 ## redis主从同步
 
-![](/images/a9aeda50-50ab-4fe3-b94c-572cadf14613.png)
+![](/images/redis-master-replica-sync.png)
 
 原理：
 
