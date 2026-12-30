@@ -1,7 +1,10 @@
 ---
 title: "从源码分析 GMP 调度原理"
 date: 2024-12-07T14:23:31+08:00
-lastmod: 2024-12-07T14:23:31+08:00
+lastmod: 2024-12-10T16:10:27+08:00
+versions: ["Go 1.23.0"]
+sources:
+  - "https://github.com/golang/go/blob/go1.23.0/src/runtime/proc.go"
 showToc: true
 categories:
   - go

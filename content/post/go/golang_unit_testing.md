@@ -1,6 +1,7 @@
 ---
 title: golang 单元测试
 date: '2019-06-29T00:00:00+08:00'
+lastmod: 2026-12-31T00:18:36+08:00
 tags:
 - go
 showToc: true

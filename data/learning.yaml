@@ -1,0 +1,83 @@
+# 每条路线按 stages 和 posts 的列表顺序阅读。路径相对于 content 目录。
+- title: Go 语言与运行时
+  level: 入门到进阶
+  prerequisites: 会在终端中运行 Go 程序
+  stages:
+    - title: 用类型和接口组织代码
+      posts:
+        - /post/go/golang_basic_types
+        - /post/go/golang_complex_data_structure
+        - /post/go/golang_function
+        - /post/go/golang_interface
+    - title: 协调并发任务
+      posts:
+        - /post/go/golang_concurrency
+        - /post/go/golang_channel
+        - /post/go/golang_context_package
+    - title: 阅读运行时源码
+      posts:
+        - /post/go/gmp_code
+        - /post/go/go_channel_code
+        - /post/go/go_memory_code
+        - /post/go/go_gc_code
+
+- title: Kubernetes 与容器网络
+  level: 进阶
+  prerequisites: 熟悉 Linux 命令、进程和 TCP/IP 基础
+  stages:
+    - title: 理解容器的隔离与启动
+      posts:
+        - /post/cloud/container_basics___namespace__cgroup_and_unionfs
+        - /post/cloud/the_relationship_between_docker_containerd_runc_containerd_shim_and_other_components
+        - /post/cloud/container_startup_process_(containerd_and_runc)
+    - title: 从 kubelet 看 Pod 如何运行
+      posts:
+        - /post/cloud/analysis_of_kubelet_principles
+        - /post/cloud/kubernetes_storage_process
+    - title: 跟踪 Pod 配网与流量转发
+      posts:
+        - /post/cloud/kubernetes_cni_(container_network_interface)
+        - /post/cloud/cni-call
+        - /post/cloud/calico-bin
+        - /post/cloud/kube_proxy_traffic_flow_mode
+
+- title: Kratos 微服务开发
+  level: 进阶
+  prerequisites: 会用 Go 编写 HTTP 服务，了解接口和 context
+  stages:
+    - title: 从命令行到项目结构
+      posts:
+        - /post/kratos/the_hitchhiker's_guide_to_kratos_1___overview
+        - /post/kratos/kratos_v2_command_line_tool_usage
+        - /post/kratos/go_engineering___dependency_injection
+        - /post/kratos/explore_the_working_principle_of_kratos_through_layout
+    - title: 观察一次请求
+      posts:
+        - /post/kratos/kratos_http_principle
+        - /post/kratos/how_to_use_the_log_library
+        - /post/kratos/link_tracing_based_on_opentelemetry
+    - title: 阅读限流与熔断源码
+      posts:
+        - /post/kratos/analyzing_the_implementation_of_bbr_current_limiting_source_code_from_kratos
+        - /post/kratos/analyzing_the_breaker_fuse_source_code_implementation_from_kratos
+
+- title: MySQL 与 Redis
+  level: 入门到进阶
+  prerequisites: 能使用 SQL 增删改查
+  stages:
+    - title: 从建表到查询
+      posts:
+        - /post/database/mysql_basic_data_types
+        - /post/database/mysql_data_integrity_constraints
+        - /post/database/sql_query_statement_execution_process
+        - /post/database/mysql_index
+    - title: 理解事务、锁与日志
+      posts:
+        - /post/database/mysql_transaction
+        - /post/database/mysql_lock
+        - /post/database/mysql_redo_log_and_binlog
+    - title: 掌握 Redis 的数据保存与复制
+      posts:
+        - /post/database/redis_basics
+        - /post/database/redis_persistence
+        - /post/database/redis_master_slave_synchronization

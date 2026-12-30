@@ -1,6 +1,8 @@
 ---
 title: 使用 kubeadm 和 containerd 安装 Kubernetes v1.25.2 集群
 date: '2022-09-22T00:00:00+08:00'
+lastmod: 2026-12-31T00:18:36+08:00
+versions: ["Kubernetes v1.25.2"]
 tags:
 - kubernetes
 showToc: true

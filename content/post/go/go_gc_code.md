@@ -1,6 +1,10 @@
 ---
 title: "Go 垃圾回收原理"
 date: 2024-12-17T11:06:10+08:00
+lastmod: 2024-12-20T10:40:10+08:00
+versions: ["Go 1.23.0"]
+sources:
+  - "https://github.com/golang/go/blob/go1.23.0/src/runtime/mgc.go"
 
 categories:
   - go

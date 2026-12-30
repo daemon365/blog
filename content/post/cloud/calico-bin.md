@@ -1,6 +1,10 @@
 ---
 title: "从源码看 Calico 如何为 Pod 配网"
 date: 2026-04-08T18:41:01+08:00
+lastmod: 2026-04-09T14:27:48+08:00
+versions: ["Calico v3.31.4"]
+sources:
+  - "https://github.com/projectcalico/calico/blob/v3.31.4/cni-plugin/cmd/calico/calico.go"
 tags:
 - kubernetes
 - cni
