@@ -7,6 +7,8 @@ tags:
 showToc: true
 categories:
 - go
+series: ["Go 设计模式"]
+seriesOrder: 2
 ---
 
 

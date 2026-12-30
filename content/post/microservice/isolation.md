@@ -7,6 +7,8 @@ tags:
 showToc: true
 categories:
 - microservice
+series: ["微服务治理"]
+seriesOrder: 4
 ---
 
 

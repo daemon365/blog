@@ -6,6 +6,11 @@ categories:
   - go
 tags:
   - go
+  - gc
+  - runtime
+description: "沿着 Go 运行时源码追踪一次 GC，从触发条件、并发标记到清扫，梳理各阶段的职责。"
+series: ["Go 运行时"]
+seriesOrder: 3
 ---
 
 *** Go 代码基于 v1.23.0 ***

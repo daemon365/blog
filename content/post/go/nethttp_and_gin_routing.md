@@ -4,6 +4,7 @@ date: '2019-12-23T00:00:00+08:00'
 tags:
 - go
 - gin
+- nethttp
 showToc: true
 categories:
 - go
@@ -532,10 +533,9 @@ func (engine *Engine) ServeHTTP(w http.ResponseWriter, req *http.Request) {
 
     engine.pool.Put(c) // 把用完的context放回池子
 }
-// get: /bac
 ```
 
-![](/images/6c261f0b5937d728d3763beaf08f85eea6999091.png#id=UR4F8&originalType=binary&ratio=1&rotation=0&showTitle=false&status=done&style=none&title=)
+以 `GET /bac` 为例，`ServeHTTP` 从池中取出并重置 `Context`，再调用 `handleHTTPRequest`。Gin 先找到 `GET` 对应的路由树，再用 `/bac` 查找匹配的节点。匹配成功后，Gin 把处理函数链写入 `c.handlers`，调用 `c.Next()` 执行。请求处理结束后，`ServeHTTP` 将 `Context` 放回池中。
 
 添加路由
 

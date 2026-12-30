@@ -6,6 +6,8 @@ tags:
 showToc: true
 categories:
 - database
+series: ["Redis 基础与实践"]
+seriesOrder: 3
 ---
 
 

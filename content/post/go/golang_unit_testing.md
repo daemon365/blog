@@ -779,7 +779,7 @@ func ExampleSplit() {
     PASS
     ok      test/split        0.006s
     ```
-3.  示例函数提供了可以直接运行的示例代码，可以直接在golang.org的godoc文档服务器上使用Go Playground运行示例代码。下图为strings.ToUpper函数在Playground的示例函数效果。![Go Playground]![](/Users/zhaohaiyu/img/877190903_1600072014345_9B81FBE536826F0B4110CAC9E05372C2.png)
+3.  读者可以在包文档中直接运行示例。打开 [`strings.ToUpper` 的示例](https://pkg.go.dev/strings#example-ToUpper)，运行 `fmt.Println(strings.ToUpper("Gopher"))`，就能看到输出 `GOPHER`。
 
 参考文章:
 

@@ -3,6 +3,8 @@ title: golang GC 垃圾回收机制
 date: '2021-02-20T00:00:00+08:00'
 tags:
 - go
+- gc
+- runtime
 showToc: true
 categories:
 - go

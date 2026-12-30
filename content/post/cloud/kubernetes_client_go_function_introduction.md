@@ -4,7 +4,7 @@ date: '2024-03-08T17:11:00+08:00'
 tags:
 - client-go
 - kubernetes
-- golang
+- go
 showToc: true
 categories:
 - cloud

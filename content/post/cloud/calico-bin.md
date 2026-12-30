@@ -10,6 +10,10 @@ tags:
 showToc: true
 categories:
 - cloud
+description: "Calico 收到 CNI 的 ADD 请求后，怎样为 Pod 分配 IP、创建 veth 对并配置路由？沿着 Calico v3.31.4 的源码，跟踪一次完整的配网过程。"
+image: "/images/calico-bin.png"
+series: ["Kubernetes 网络"]
+seriesOrder: 3
 ---
 
 ## 简介
@@ -22,7 +26,7 @@ categories:
 
 ## calico 添加网络的流程
 
-![calico-bin](/images/calico-bin.png)
+![Calico 收到 ADD 请求后调用 calico-ipam 分配 IP，再创建 veth 对、配置 IP 和路由](/images/calico-bin.png)
 
 ---
 

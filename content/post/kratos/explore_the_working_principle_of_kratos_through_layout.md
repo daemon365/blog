@@ -7,6 +7,9 @@ tags:
 showToc: true
 categories:
 - kratos
+series: ["Kratos 源码与实践"]
+summary: "从创建一个示例项目开始，沿着 Kratos 的目录结构和启动代码，梳理服务各层怎样协作。"
+seriesOrder: 3
 ---
 
 
@@ -255,4 +258,4 @@ func (a *App) Stop() error {
 
 ![](/images/5110e166-c292-4b6d-aee8-ac55369b5061.png)
 
-![](/images/c25146c6-296d-4c41-b86f-0980a507c28f.gif)
+![](/images/3e44cb72-7234-4f8d-b02b-0ab484c79442.gif)

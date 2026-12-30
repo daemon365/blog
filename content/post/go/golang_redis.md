@@ -2,11 +2,13 @@
 title: golang redis
 date: '2020-01-12T00:00:00+08:00'
 tags:
-- golang
+- go
 - redis
 showToc: true
 categories:
 - go
+series: ["Redis 基础与实践"]
+seriesOrder: 5
 ---
 
 

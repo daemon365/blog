@@ -4,9 +4,12 @@ date: '2021-08-19T18:11:50+08:00'
 tags:
 - go
 - kratos
+- zap
 showToc: true
 categories:
 - kratos
+series: ["Kratos 源码与实践"]
+seriesOrder: 5
 ---
 
 

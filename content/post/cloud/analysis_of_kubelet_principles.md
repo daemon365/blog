@@ -5,7 +5,7 @@ tags:
 - kubelet
 - kubernetes
 - 源码分析
-- golang
+- go
 showToc: true
 categories:
 - cloud

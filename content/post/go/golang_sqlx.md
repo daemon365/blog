@@ -2,7 +2,7 @@
 title: golang sqlx
 date: '2020-01-13T00:00:00+08:00'
 tags:
-- golang
+- go
 - sqlx
 showToc: true
 categories:

@@ -7,6 +7,8 @@ tags:
 showToc: true
 categories:
 - AI
+description: "从大语言模型的上下文和记忆讲起，结合 MCP 与 Skills，梳理 Agent 怎样使用工具完成任务。"
+image: "/images/mcp.png"
 ---
 
 
@@ -147,7 +149,7 @@ MCP 的整体架构由三个部分组成：
 - **跨 Agent 复用**：一个 MCP Server 可以同时服务多个不同的 Agent。
 - **生态丰富**：开源社区已经出现了大量现成的 MCP Server，覆盖文件系统、浏览器、数据库、各类 SaaS 服务等场景。
 
-![MCP](/images/mcp.png)
+![直接调用预设工具的 Function Calling 与通过 MCP 客户端连接多个工具服务器的流程对比](/images/mcp.png)
 
 ---
 
@@ -167,7 +169,7 @@ Skills 通常还包含两个子概念：
 
 **Script（脚本）**：技能文档（或其 Reference）中可以声明需要执行的脚本。Agent 会调用命令执行工具来运行这些脚本，并将执行结果作为上下文信息回传给模型。
 
-![Skills](/images/skills.png)
+![Agent 启动时只读取技能摘要，选中技能后才加载 SKILL.md、参考文档和脚本](/images/skills.png)
 
 ---
 

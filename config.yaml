@@ -1,6 +1,7 @@
 baseURL: "https://daemon365.dev"
 languageCode: "zh-cn"
-defaultContentLanguage: "en"
+defaultContentLanguage: "zh-cn"
+hasCJKLanguage: true
 title: "Daemon365"
 theme: "hugo-theme-daemon"
 
@@ -33,22 +34,43 @@ outputs:
     - RSS
     - JSON
 
-# Permalinks - Use file path structure
-permalinks: {}
+# Keep original image URLs available while Hugo builds responsive variants.
+module:
+  mounts:
+    - source: assets
+      target: assets
+    - source: static/images
+      target: assets/images
 
 # Taxonomies
 taxonomies:
   tag: "tags"
   category: "categories"
+  series: "series"
+
+services:
+  rss:
+    limit: 20
+
+related:
+  includeNewer: true
+  threshold: 30
+  toLower: true
+  indices:
+    - name: series
+      weight: 140
+    - name: tags
+      weight: 100
+    - name: categories
+      weight: 45
 
 # Site parameters
 params:
   author: "daemon365"
   subtitle: "Don't let yourself stop."
   bio: "A passionate DevOps engineer and open source enthusiast."
-  description: "Don't let yourself stop."
+  description: "从 Go 运行时到 Kubernetes，记录源码阅读、架构设计与工程实践。"
   keywords: [ "Go", "Golang", "Linux", "Docker", "Kubernetes", "DevOps", "Cloud Native", "Open Source", "Daemon365" ]
-  
 
   # Avatar - put your avatar in static/imgs/
   avatar: "/imgs/daemon365.png"
@@ -56,8 +78,8 @@ params:
   # Logo - optional
   # logo: "/imgs/logo.png"
 
-  # Favicon - put your favicon.ico in static/
-  favicon: "/imgs/favicon.ico"
+  # Favicon
+  favicon: "/imgs/icons/favicon.ico"
 
   # PWA Icons - recommended sizes: 192x192 and 512x512
   # Uncomment these lines after adding icon files to static/imgs/
@@ -65,7 +87,7 @@ params:
   # icon512: "/imgs/icon-512.png"
 
   # Default image for SEO
-  defaultImage: "/imgs/avatar.svg"
+  defaultImage: "/imgs/daemon365.png"
 
   # Enable global math rendering
   math: false

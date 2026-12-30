@@ -7,6 +7,9 @@ tags:
 showToc: true
 categories:
 - kratos
+series: ["Kratos 源码与实践"]
+summary: "介绍 Kratos v2 命令行工具的安装和升级方法，以及如何创建项目、生成服务端和客户端代码。"
+seriesOrder: 2
 ---
 
 

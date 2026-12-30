@@ -1,11 +1,16 @@
 ---
-title: "Go Green Tea Gc"
+title: "Go Green Tea GC"
 date: 2026-02-22T14:36:44+08:00
 tags:
 - go
+- gc
+- runtime
 showToc: true
 categories:
 - go
+description: "传统标记过程为什么频繁遭遇缓存未命中？看看 Green Tea GC 怎样按 span 聚集标记任务，改善内存访问的局部性。"
+series: ["Go 运行时"]
+seriesOrder: 4
 ---
 
 ## 介绍

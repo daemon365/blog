@@ -10,4 +10,4 @@ showToc: false
 
 - [My Github](https://github.com/daemon365)
 - [My Bilibili](https://space.bilibili.com/437910315)
-- [My Email](mailto://daemon365@foxmail.com)
+- [My Email](mailto:daemon365@foxmail.com)

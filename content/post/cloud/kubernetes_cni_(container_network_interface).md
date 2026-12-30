@@ -9,6 +9,10 @@ tags:
 showToc: true
 categories:
 - cloud
+description: "从容器网络命名空间出发，理解 CNI 的接口约定，再通过 Calico 的路由和封装方式跟踪跨节点通信。"
+image: "/images/cni-ip-route.png"
+series: ["Kubernetes 网络"]
+seriesOrder: 1
 ---
 
 
@@ -98,7 +102,7 @@ CNI 插件主要分为三类：
 
 计算机五层网络如下：
 
-![](/images/five-network.png)
+![网络模型从上到下依次为应用层、传输层、网络层、数据链路层和物理层](/images/five-network.png)
 
 如果我们想把 pod 中的网络对外，首先想到的就是七层代理，比如nginx，但是我们并不知道 pod 里的网络一定是 http，甚至他可能不是tcp。所以我们像做一些网络操作，就不能在五层做了，只能在二三四层做。
 
@@ -159,7 +163,7 @@ PING 172.17.0.2 (172.17.0.2) 56(84) bytes of data.
 
 ### 通信方式
 
-![](/images/docker-container-communication.png)
+![同一宿主机上的两个容器通过各自的 veth 对连接到 docker0 网桥](/images/docker-container-communication.png)
 
 ## 常见 CNI 插件对比
 
@@ -175,7 +179,7 @@ PING 172.17.0.2 (172.17.0.2) 56(84) bytes of data.
 
 当 pod 在不同节点上的时候，两个 pod 不可以直接通信，那最简单的方式就是通过 udp 封包，把整个网络包使用 udp 封包起来，然后第二个节点再解包，然后发给网桥。
 
-![](/images/cni-udp.png)
+![跨节点通信时，源节点把 Pod 数据包封装在 UDP 报文中发送给目标节点](/images/cni-udp.png)
 
 整个过程就是 node1 上的 pod 把网络包封装，然后由于 `process` 再封装发给 node2，node2 再解包，然后发给 pod2。
 
@@ -203,7 +207,7 @@ ip 路由故名思意，就是使用路由表来实现 pod 之间的通信。这
 
 而且路由表跳转是二层网络实现的，所以又要要求所有 node 在同一个二层网络中。
 
-![](/images/cni-ip-route.png)
+![两个节点通过 BGP 交换 Pod 路由，Felix 在各自节点上维护路由表](/images/cni-ip-route.png)
 
 查看 node1 上的 container 的是设备
 
@@ -290,7 +294,7 @@ ip-in-ip 是一种隧道技术，它将一个 IP 数据包封装在另一个 IP 
 172.10.180.0/24 via 192.168.228.28 tunl0
 ```
 
-![](/images/ip-in-ip.png)
+![IP 隧道在保留 Pod 源地址和目标地址的内层 IP 包外，再添加以两台主机为端点的 IP 头](/images/ip-in-ip.png)
 
 这个只是在源数据包的三层上再封装一层 IP 头部。相比 VXLAN（封装完整的二层以太网帧），IP-in-IP 只封装 IP 头，开销更小。这样性能方面稍微比使用了 UDP 的 VXLAN 要好一点。但是最好还是避免使用 IP-in-IP，尽量保证 node 在同一个二层网络上。
 
@@ -373,7 +377,7 @@ IPIPCrossSubnet 和 VXLANCrossSubnet 为同一网段的 node 用路由转发通�
 
 ## eBPF
 
-![](/images/ebpf_netfilter_hooks.jpg)
+![数据包经过 XDP、TC 和 Netfilter 的处理路径，按路由决策分为本机接收和转发](/images/ebpf_netfilter_hooks.jpg)
 
 ### 为什么需要 eBPF ？
 
@@ -408,7 +412,7 @@ IPIPCrossSubnet 和 VXLANCrossSubnet 为同一网段的 node 用路由转发通�
 
 ### calico felix 代码
 
-![](/images/calico-felix-ebpf.png)
+![Calico 的 eBPF 程序查找路由后，分别处理本机重定向、同网段直连和跨网段 VXLAN 封装](/images/calico-felix-ebpf.png)
 
 入口
 

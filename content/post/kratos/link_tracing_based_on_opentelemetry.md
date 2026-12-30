@@ -8,6 +8,8 @@ tags:
 showToc: true
 categories:
 - kratos
+series: ["Kratos 源码与实践"]
+seriesOrder: 7
 ---
 
 
@@ -337,6 +339,6 @@ func mongoTracer(ctx context.Context,tp trace.TracerProvider, command interface{
 
 ---
 
-![](/images/e229d439-abe8-46dc-ade5-1ed23e0f6e9f.png)
+![](/images/5110e166-c292-4b6d-aee8-ac55369b5061.png)
 
-![](/images/ff1c163e-73c7-4fe7-b4d5-bb380f48f38c.gif)
+![](/images/3e44cb72-7234-4f8d-b02b-0ab484c79442.gif)

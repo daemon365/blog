@@ -11,6 +11,8 @@ tags:
 showToc: true
 categories:
 - cloud
+series: ["容器运行时"]
+seriesOrder: 3
 ---
 
 
@@ -63,7 +65,7 @@ root       15042   15021  0 22:02 pts/0    00:00:00 sleep 3000
 
 ## 架构图
 
-![](/images/containerd-runc.png)
+![containerd 通过 shim 启动 runc，runc init 执行容器命令，shim 接管容器进程](/images/containerd-runc.png)
 
 ## 代码分析
 

@@ -9,6 +9,8 @@ tags:
 showToc: true
 categories:
 - kratos
+series: ["Kratos 源码与实践"]
+seriesOrder: 8
 ---
 
 
@@ -199,6 +201,6 @@ int64(math.Floor(float64(l.maxPASS()*l.minRT()*l.bucketPerSecond)/1000.0) + 0.5)
 
 ---
 
-![](/images/f3c8339b-cae8-4cde-9f92-dd68eba61462.png)
+![](/images/5110e166-c292-4b6d-aee8-ac55369b5061.png)
 
-![](/images/cec35d8f-b7d4-4c38-adb3-1fe46b6c7a1b.gif)
+![](/images/3e44cb72-7234-4f8d-b02b-0ab484c79442.gif)

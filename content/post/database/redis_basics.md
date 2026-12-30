@@ -6,6 +6,8 @@ tags:
 showToc: true
 categories:
 - database
+series: ["Redis 基础与实践"]
+seriesOrder: 1
 ---
 
 
@@ -421,7 +423,7 @@ pfcount<key> [key ...] 计算HLL的近似基数，可以计算多个HLL，比如
 
 （2）实例
 
-![](/images/f5b58b59-9932-4057-bd8f-60432b157770.png)
+![](/images/c2f7d56a-b3f5-4a35-9b22-d974527449b0.png)
 
 3、pfmerge
 

@@ -9,6 +9,7 @@ tags:
 - haproxy
 - kubernetes
 showToc: true
+description: "用 Keepalived 管理虚拟 IP，用 HAProxy 转发请求，为多节点 Kubernetes 集群配置统一的 API Server 访问入口。"
 ---
 
 

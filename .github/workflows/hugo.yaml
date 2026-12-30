@@ -25,11 +25,17 @@ jobs:
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: 'latest'
+          hugo-version: '0.154.5'
           extended: true
 
       - name: Build
-        run: hugo --minify
+        run: |
+          hugo --minify
+          # Hugo aliases redirect HTML only. Keep the old Go feed available to existing subscribers.
+          cp public/tags/go/index.xml public/tags/golang/index.xml
+
+      - name: Check feeds, search index and internal links
+        run: python3 scripts/check_site.py public
 
       - name: Upload Pages artifact
         if: github.ref == 'refs/heads/master'

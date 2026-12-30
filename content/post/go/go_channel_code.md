@@ -7,6 +7,13 @@ categories:
   - go
 tags:
   - go
+  - channel
+  - concurrency
+  - runtime
+description: "对照 Go 源码和读写流程图，理解 channel 的缓冲区、等待队列和 goroutine 唤醒机制，以及关闭和非阻塞操作的处理。"
+image: "/images/go_channel_struct.png"
+series: ["Go 运行时"]
+seriesOrder: 5
 ---
 
 ## 作用
@@ -39,7 +46,7 @@ type hchan struct {
 }
 ```
 
-![](/images/go_channel_struct.png)
+![channel 的环形缓冲区通过 sendx 和 recvx 标记写入和读取位置，sendq 和 recvq 保存等待的 goroutine](/images/go_channel_struct.png)
 
 **waitq**
 
@@ -259,7 +266,7 @@ func chansend(c *hchan, ep unsafe.Pointer, block bool, callerpc uintptr) bool {
 2. 如果通道缓冲区有空间，直接将值写入缓冲区
 3. 如果缓冲区没有空间，且是阻塞模式，当前 Goroutine 挂起等待接收者
 
-![](/images/go_channel_write.png)
+![向已关闭的 channel 发送会触发 panic，否则依次尝试直接交给接收者、写入缓冲区或进入发送队列等待](/images/go_channel_write.png)
 
 ### send
 
@@ -526,7 +533,7 @@ func chanrecv(c *hchan, ep unsafe.Pointer, block bool) (selected, received bool)
 3. 如果缓冲区中有数据，从缓冲区接收
 4. 如果缓冲区没有数据了 挂起 goroutine 并加入 recvq 等待接收者
 
-![](/images/go_channel_read.png)
+![阻塞接收时先检查 channel 的关闭状态、发送队列和缓冲区，若 channel 仍打开且无数据可读，则进入接收队列等待](/images/go_channel_read.png)
 
 ### recv
 

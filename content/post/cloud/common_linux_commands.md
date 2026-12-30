@@ -122,10 +122,10 @@ tar -jcvf /home/abc.tar.bz2 /home/abc    打包，并用bzip2压缩
 
 ### yum常用命令
 
-- `yum  -y install [软件包名]`　　安装
-- yum erase [`软件包名`] 　　　　　卸载
-- `yum clean all` 　　　　　　　   清除缓存
-- `yum makecache`　　　　　　        加载缓存
+- `yum -y install [软件包名]` 安装
+- `yum erase [软件包名]` 卸载
+- `yum clean all` 清除缓存
+- `yum makecache` 加载缓存
 
 ### 本地yum配置
 

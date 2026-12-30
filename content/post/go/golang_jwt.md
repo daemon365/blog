@@ -3,6 +3,7 @@ title: golang jwt
 date: '2020-05-20T00:00:00+08:00'
 tags:
 - go
+- gin
 showToc: true
 categories:
 - go

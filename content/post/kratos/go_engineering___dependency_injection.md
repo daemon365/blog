@@ -8,6 +8,8 @@ tags:
 showToc: true
 categories:
 - kratos
+series: ["Kratos 源码与实践"]
+seriesOrder: 4
 ---
 
 
@@ -480,6 +482,6 @@ wire 还有更多功能，比如 cleanup, bind 等等，请参考官方文档来
 
 ---
 
-![](/images/b43c2417-ea24-4e28-b324-c53b433abc6c.png)
+![](/images/5110e166-c292-4b6d-aee8-ac55369b5061.png)
 
 ![](/images/3e44cb72-7234-4f8d-b02b-0ab484c79442.gif)

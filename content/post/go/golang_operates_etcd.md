@@ -4,12 +4,14 @@ date: '2023-01-08T20:56:00+08:00'
 tags:
 - boltdb
 - etcd
-- golang
+- go
 - 数据库
 - kubernetes
 showToc: true
 categories:
 - go
+series: ["etcd 与 BoltDB"]
+seriesOrder: 5
 ---
 
 

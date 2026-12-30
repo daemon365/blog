@@ -3,6 +3,8 @@ title: golang并发
 date: '2019-06-26T00:00:00+08:00'
 tags:
 - go
+- concurrency
+- runtime
 showToc: true
 categories:
 - go
@@ -85,7 +87,7 @@ goroutine，在下一个调度点，就从runqueue中取出（如何决定取哪
 为何要维护多个上下文P？因为当一个OS线程被阻塞时，P可以转而投奔另一个OS线程！
 图中看到，当一个OS线程M0陷入阻塞时，P转而在OS线程M1上运行。调度器保证有足够的线程来运行所以的context P。
 
-![](/images/f3d3e8c9-630d-422b-86f5-728100c6c5db.png)
+![](/images/02f44202-df5e-4039-9371-677e4f95afc0.png)
 
 ![](/images/02f44202-df5e-4039-9371-677e4f95afc0.png)
 
@@ -96,7 +98,7 @@ goroutine，在下一个调度点，就从runqueue中取出（如何决定取哪
 
 ![](/images/6cd67396-b803-459c-8068-29d2e68246b1.png)
 
-![](/images/9457c8af-1fb9-427c-ac90-9d71d3671d80.png)
+![](/images/6cd67396-b803-459c-8068-29d2e68246b1.png)
 
 另一种情况是P所分配的任务G很快就执行完了（分配不均），这就导致了一个上下文P闲着没事儿干而系统却任然忙碌。但是如果global runqueue没有任务G了，那么P就不得不从其他的上下文P那里拿一些G来执行。一般来说，如果上下文P从其他的上下文P那里要偷一个任务的话，一般就‘偷’run queue的一半，这就确保了每个OS线程都能充分的使用。
 

@@ -5,6 +5,11 @@ lastmod: 2024-12-07T14:23:31+08:00
 showToc: true
 categories:
   - go
+tags: [go, 源码分析, runtime, concurrency]
+description: "结合 Go 1.23 的源码和调度示意图，理解 G、M、P 的分工，以及阻塞、抢占和系统调用期间的调度过程。"
+image: "/images/gmp.png"
+series: ["Go 运行时"]
+seriesOrder: 1
 ---
 
 **本身涉及到的 go 代码 都是基于 go 1.23.0 版本**
@@ -34,7 +39,7 @@ machine, 一个 M 代表一个 OS 线程。
 
 processor, 一个 P 代表一个逻辑处理器，它维护了一个 goroutine 队列。P 会把 goroutine 分配给 M，M 会执行 goroutine。默认的大小为 CPU 核心数。
 
-![](/images/gmp.png)
+![Go 调度器中的 M 绑定 P 后执行 G，P 的本地队列与全局队列保存等待运行的 G](/images/gmp.png)
 
 ## 数据结构
 
@@ -132,7 +137,7 @@ func malg(stacksize int32) *g {
 
 状态流转:
 
-![](/images/gmp_g_status.png)
+![goroutine 在可运行、运行、等待、系统调用和被抢占等状态间的转换](/images/gmp_g_status.png)
 
 1. 如果 groutine 还未初始化，那么状态是 `_Gidle`
 2. 初始化完毕是 `_Gdead`
@@ -288,7 +293,7 @@ func mstartm0() {
 
 g0： 一个特殊的 g 用于执行调度任务 
 
-![](/images/gmp_g0.png)
+![mcall 从用户 goroutine 切换到 g0，gogo 再恢复用户 goroutine 的执行](/images/gmp_g0.png)
 
 流程大概为用户态的 g -> g0 调度 -> 用户的其他 g
 
@@ -1090,7 +1095,7 @@ func asyncPreempt2() {
 
 这个代码就是开始交给 g0 去执行调度任务，当 goroutine 回来可以继续执行的时候，会执行恢复寄存器的代码。
 
-![](/images/gmp_preempt.png)
+![异步抢占时先保存寄存器，切换到 g0 调度，恢复寄存器后继续执行用户代码](/images/gmp_preempt.png)
 
 ## G0 和 sysmon stack
 

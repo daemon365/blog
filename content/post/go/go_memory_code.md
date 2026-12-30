@@ -7,7 +7,12 @@ categories:
   - go
 tags:
   - go
+  - runtime
 
+description: "从虚拟内存、页分配器和 mspan 入手，沿着源码理解 Go 运行时如何为不同大小的对象分配内存。"
+image: "/images/go_memory_flow.png"
+series: ["Go 运行时"]
+seriesOrder: 2
 ---
 
 
@@ -21,7 +26,7 @@ tags:
 2. 减少内存碎片，虚拟内存是连续的，而真实的内存是不连续的。
 3. 当内存不够时，可以把虚拟内存映射到硬盘上，这样就可以使用硬盘的空间来扩展内存。
 
-![](/images/virtual_memory.png)
+![连续的虚拟内存页可以映射到不连续的物理内存页](/images/virtual_memory.png)
 
 如上图所示，如果直接使用真实的内存，想要连续的内存肯定是申请不到的，这就是内存碎片的问题。而使用虚拟内存，通过 Page 映射的方式，保证内存连续。
 
@@ -120,7 +125,7 @@ spanClass 是 unint8 类型，一共有 8 位，前 7 位是 sizeclass，也就�
 
 #### mspan 详解
 
-![](/images/go_memory_mspan.png)
+![mspan 将连续内存页划分为对象槽位，通过位图和 freeindex 定位空闲槽位](/images/go_memory_mspan.png)
 
 如果所示
 
@@ -350,14 +355,14 @@ func (p pallocSum) end() uint {
 }
 ```
 
-![](/images/go_page_alloc.png)
+![Go 页分配器的多级摘要树，每个节点记录开头、结尾和最长的连续空闲页数](/images/go_page_alloc.png)
 
 
 ## 内存分配流程
 
 ### 流程
 
-![](/images/go_memory_flow.png)
+![Go 根据对象大小选择分配路径，mcache 缺少可用空间时向 mcentral 申请 mspan，再由 mheap 管理底层内存页](/images/go_memory_flow.png)
 
 go 中把 对象分成三类 tiny ，small 和 large。tiny 是小于 16B 的对象，small 是大于等于 16B 小于 32KB 的对象，large 是大于 32KB 的对象。tiny 分配器主要是为了减少内存碎片。
 

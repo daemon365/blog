@@ -4,7 +4,7 @@ date: '2024-06-15T16:14:00+08:00'
 tags:
 - boltdb
 - etcd
-- golang
+- go
 - 数据库
 - kubernetes
 - 源码分析
@@ -12,6 +12,9 @@ tags:
 showToc: true
 categories:
 - cloud
+series: ["etcd 与 BoltDB"]
+summary: "BoltDB 如何组织磁盘页、管理空闲空间并提交事务？从 page、node 和 bucket 的实现看一次读写的完整过程。"
+seriesOrder: 2
 ---
 
 
@@ -59,7 +62,7 @@ const (
 
 在 page 之后会存储对用的结构，比如 meta 或者 freelist。先读取 page 判断自己的结构（定长的：8 + 2 + 2 +4），然后再根据不同的数据类型读取其他的结构（比如BranchPage）。
 
-![](/images/boltdb-page.png)
+![BoltDB 页头依次存放页号、标志、元素数量和溢出页数，共占 16 字节](/images/boltdb-page.png)
 
 ### BranchPage && LeafPage
 
@@ -85,7 +88,7 @@ type leafPageElement struct {
 
 对应的存储方式为:
 
-![](/images/boltdb-element.png)
+![BoltDB 分支页通过偏移量定位键并记录子页号，叶子页通过偏移量和长度定位键值对](/images/boltdb-element.png)
 
 从 page 中拿取数据：
 

@@ -9,6 +9,8 @@ tags:
 showToc: true
 categories:
 - kratos
+series: ["Kratos 源码与实践"]
+seriesOrder: 9
 ---
 
 
@@ -189,6 +191,6 @@ func (b *Breaker) MarkFailed() {
 
 ---
 
-![](/images/5a7a74d9-0f0f-415c-825a-7da85dcbd4d9.png)
+![](/images/5110e166-c292-4b6d-aee8-ac55369b5061.png)
 
-![](/images/e3bfa05c-c2aa-4ae9-94b2-a8a12aa4bd7e.gif)
+![](/images/3e44cb72-7234-4f8d-b02b-0ab484c79442.gif)

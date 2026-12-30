@@ -4,12 +4,14 @@ date: '2024-05-26T18:00:00+08:00'
 tags:
 - boltdb
 - etcd
-- golang
+- go
 - 数据库
 - kubernetes
 showToc: true
 categories:
 - cloud
+series: ["etcd 与 BoltDB"]
+seriesOrder: 3
 ---
 
 
@@ -332,4 +334,4 @@ func (baseReadTx *baseReadTx) UnsafeRange(bucketType Bucket, key, endKey []byte,
 4. etcd 将 value 值反序列化成 mvccpb.KeyValue
 5. etcd 将 mvccpb.KeyValue 返回给用户
 
-![](/images/etcd-mvcc.png)
+![读取 /b 时，etcd 在 treeIndex 中找到版本号 19，再从 BoltDB 取出对应的值 t5](/images/etcd-mvcc.png)

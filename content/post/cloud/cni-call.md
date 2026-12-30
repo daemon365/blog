@@ -10,6 +10,10 @@ tags:
 showToc: true
 categories:
 - cloud
+description: "从 kubelet 请求创建 Pod 沙箱开始，沿着 containerd、go-cni 和 Calico 的调用链，看网络命名空间如何建立，CNI 插件如何接收并执行配置。"
+image: "/images/cni-call.png"
+series: ["Kubernetes 网络"]
+seriesOrder: 2
 ---
 
 ## 前言
@@ -31,7 +35,7 @@ categories:
 
 ## CNI 插件调用流程
 
-![cni-call](/images/cni-call.png)
+![kubelet 请求 containerd 创建 Pod 沙箱，containerd 调用 Calico 和 IPAM 配置网络，Felix 与 BIRD 维护路由](/images/cni-call.png)
 
 ### 1. kubelet 触发 Pod 创建
 
@@ -270,5 +274,5 @@ func (args *Args) AsEnv() []string {
 
 ### 调用链路总结
 
-![cni-call-code](/images/cni-call-code.png)
+![从 RunPodSandbox 到 exec.CommandContext 的 CNI 调用链，插件从标准输入读取 JSON 配置并向标准输出写入结果](/images/cni-call-code.png)
 

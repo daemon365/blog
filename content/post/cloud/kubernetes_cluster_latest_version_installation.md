@@ -1,5 +1,5 @@
 ---
-title: kubernetes集群最新版安装
+title: 使用 kubeadm 和 containerd 安装 Kubernetes v1.25.2 集群
 date: '2022-09-22T00:00:00+08:00'
 tags:
 - kubernetes
@@ -9,11 +9,13 @@ categories:
 ---
 
 
-## 原文地址：https://haiyux.cc/2022/09/21/k8s-install/
+> 本文记录的是 2022 年在 Ubuntu 20.04 上安装 Kubernetes v1.25.2 的过程。复现实验时请核对软件源和组件版本。
+>
+> 原文地址为 `https://haiyux.cc/2022/09/21/k8s-install/`。
 
 ## 虚拟机准备
 
-我这里准备了三台虚拟机，分别部署一个master和两个node，操作系统位ubuntu 20.04。**以下为特殊说明为三台机器都要做此操作**
+我这里准备了三台虚拟机，分别部署一个 master 和两个 node。**以下操作如无特殊说明，都要在三台机器上执行。**
 
 ## 安装容器runtime
 
@@ -324,15 +326,15 @@ This node has joined the cluster:
 Run 'kubectl get nodes' on the control-plane to see this node join the cluster.
 ```
 
-## 部署CNI网络插件
+## 部署 CNI 网络插件
 
-- kubernetes支持多种网络插件，比如flannel、calico、canal等，任选一种即可，本次选择flannel
+Kubernetes 支持多种网络插件，这里以 [Flannel v0.19.2](https://github.com/flannel-io/flannel/releases/tag/v0.19.2) 为例。清单里的 Pod 网段是 `10.244.0.0/16`，与上面 `kubeadm init` 指定的 `--pod-network-cidr` 一致。
 
 ```bash
-kubectl apply -f https://raw.githubusercontent.com/coreos/flannel/master/Documentation/kube-flannel.yml
+kubectl apply -f https://raw.githubusercontent.com/flannel-io/flannel/v0.19.2/Documentation/kube-flannel.yml
 ```
 
-这个是网络地址，可能是失败这里提供一个yaml下载，然后 apply，[kube-flannel.yml](/files/yaml/kube-flannel.yml)
+如果集群所在的机器无法访问该地址，可以在其他机器上下载 [kube-flannel.yml](https://raw.githubusercontent.com/flannel-io/flannel/v0.19.2/Documentation/kube-flannel.yml)，复制到 master 上，再执行 `kubectl apply -f ./kube-flannel.yml`。
 
 ## 测试
 
