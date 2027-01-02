@@ -1,6 +1,6 @@
 # Daemon365 技术博客
 
-[daemon365.dev](https://daemon365.dev/) 记录 Go、云原生和工程实践。开发环境使用 Git、Hugo 0.154.5 Extended 和 Python 3，检查脚本只依赖 Python 标准库。
+[daemon365.dev](https://daemon365.dev/) 记录 Go、云原生和工程实践。开发环境使用 Git、Hugo 0.174.0 和 Python 3，检查脚本只依赖 Python 标准库。
 
 ## 本地预览
 
